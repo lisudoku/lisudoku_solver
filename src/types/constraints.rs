@@ -8,38 +8,55 @@ use std::fmt;
 #[serde(rename_all = "camelCase")]
 pub struct SudokuConstraints {
   pub grid_size: usize,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub fixed_numbers: Option<Vec<FixedNumber>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub regions: Option<Vec<Region>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub extra_regions: Option<Vec<Region>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub killer_cages: Option<Vec<KillerCage>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub thermos: Option<Vec<Thermo>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub arrows: Option<Vec<Arrow>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub primary_diagonal: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub secondary_diagonal: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub anti_knight: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub anti_king: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub kropki_dots: Option<Vec<KropkiDot>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub kropki_negative: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub odd_cells: Option<Vec<CellPosition>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub even_cells: Option<Vec<CellPosition>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub top_bottom: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub renbans: Option<Vec<Renban>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub palindromes: Option<Vec<Palindrome>>,
 }
@@ -396,6 +413,7 @@ impl fmt::Debug for Grid {
 
 #[derive(Serialize, Deserialize, Debug, Clone, Tsify)]
 pub struct KillerCage {
+  #[serde(skip_serializing_if = "Option::is_none")]
   pub sum: Option<u32>,
   pub region: Region,
 }
