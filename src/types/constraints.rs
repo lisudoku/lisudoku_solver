@@ -256,7 +256,7 @@ impl SudokuConstraints {
   }
 }
 
-#[derive(Serialize, Deserialize, Debug, Copy, Clone, PartialEq, Tsify)]
+#[derive(Serialize, Deserialize, Debug, Copy, Clone, PartialEq, Eq, Hash, Tsify)]
 pub struct FixedNumber {
   pub position: CellPosition,
   pub value: u32,
