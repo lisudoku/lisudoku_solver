@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, Palindrome, SudokuConstraints}};
 
 #[test]
-fn check_palindrome_correct_even() {
+fn check_solved_accepts_even_length_palindrome() {
   let constraints = SudokuConstraints::new(4)
     .with_palindromes(
       [
@@ -20,7 +20,7 @@ fn check_palindrome_correct_even() {
 }
 
 #[test]
-fn check_palindrome_correct_odd() {
+fn check_solved_accepts_odd_length_palindrome() {
   let constraints = SudokuConstraints::new(4)
     .with_palindromes(
       [
@@ -39,7 +39,7 @@ fn check_palindrome_correct_odd() {
 }
 
 #[test]
-fn check_palindrome_wrong_edge() {
+fn check_solved_rejects_palindrome_with_mismatched_edges() {
   let constraints = SudokuConstraints::new(4)
     .with_palindromes(
       [
@@ -67,7 +67,7 @@ fn check_palindrome_wrong_edge() {
 }
 
 #[test]
-fn check_palindrome_wrong_partial_edge() {
+fn check_partially_solved_rejects_palindrome_with_mismatched_known_edges() {
   let constraints = SudokuConstraints::new(4)
     .with_palindromes(
       [
@@ -98,7 +98,7 @@ fn check_palindrome_wrong_partial_edge() {
 }
 
 #[test]
-fn check_palindrome_correct_partial() {
+fn check_partially_solved_accepts_partially_filled_palindrome() {
   let constraints = SudokuConstraints::new(4)
     .with_palindromes(
       [

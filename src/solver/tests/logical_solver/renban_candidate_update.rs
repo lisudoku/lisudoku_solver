@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_renban_candidates_in_area() {
+fn  renban_candidate_update_limits_values_to_consecutive_range_in_area() {
   let renbans = vec![
     Renban(vec![
       CellPosition::new(0, 0), CellPosition::new(0, 1),
@@ -34,7 +34,7 @@ fn check_renban_candidates_in_area() {
 }
 
 #[test]
-fn check_renban_candidates_fixed_value() {
+fn renban_candidate_update_limits_values_with_fixed_digit() {
   let renbans = vec![
     Renban(vec![
       CellPosition::new(0, 0), CellPosition::new(0, 1),

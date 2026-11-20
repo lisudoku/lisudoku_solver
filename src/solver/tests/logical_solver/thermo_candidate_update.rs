@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, locked_candidate_set::LockedCandidateSet, thermo_candidate_update::ThermoCandidateUpdate}}, types::{CellPosition, FixedNumber, SudokuConstraints, Thermo}};
 
 #[test]
-fn check_thermo_candidates_update_hidden_single() {
+fn thermo_candidate_update_after_hidden_single() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -40,7 +40,7 @@ fn check_thermo_candidates_update_hidden_single() {
 }
 
 #[test]
-fn check_thermo_candidates_update_locked_candidates() {
+fn thermo_candidate_update_after_locked_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::TechniqueKind}, types::{CellPosition, FixedNumber, Grid, Palindrome, SolutionType, SudokuConstraints}};
 
 #[test]
-fn check_palindrome_4x4_1_solve() {
+fn solves_palindrome_4x4_puzzle() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

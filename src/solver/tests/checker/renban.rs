@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, Renban, SudokuConstraints}};
 
 #[test]
-fn check_renban_correct() {
+fn check_solved_accepts_valid_renban() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [
@@ -20,7 +20,7 @@ fn check_renban_correct() {
 }
 
 #[test]
-fn check_renban_wrong_value_conflict() {
+fn check_solved_rejects_renban_with_duplicate_value() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [
@@ -48,7 +48,7 @@ fn check_renban_wrong_value_conflict() {
 }
 
 #[test]
-fn check_renban_wrong_value_conflict_2() {
+fn check_solved_rejects_long_renban_with_duplicate_value() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [
@@ -79,7 +79,7 @@ fn check_renban_wrong_value_conflict_2() {
 }
 
 #[test]
-fn check_renban_wrong_not_consecutive() {
+fn check_solved_rejects_renban_with_non_consecutive_values() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [
@@ -107,7 +107,7 @@ fn check_renban_wrong_not_consecutive() {
 }
 
 #[test]
-fn check_renban_wrong_partial_not_consecutive() {
+fn check_partially_solved_rejects_renban_with_non_consecutive_known_values() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [
@@ -135,7 +135,7 @@ fn check_renban_wrong_partial_not_consecutive() {
 }
 
 #[test]
-fn check_renban_correct_partial_with_fixed_value() {
+fn check_partially_solved_accepts_renban_with_one_known_value() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [
@@ -157,7 +157,7 @@ fn check_renban_correct_partial_with_fixed_value() {
 }
 
 #[test]
-fn check_renban_correct_partial_with_no_value() {
+fn check_partially_solved_accepts_renban_without_known_values() {
   let constraints = SudokuConstraints::new(4)
     .with_renbans(
       [

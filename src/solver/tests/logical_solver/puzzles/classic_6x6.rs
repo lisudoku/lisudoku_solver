@@ -1,7 +1,7 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber, Grid, SolutionType, SudokuConstraints}};
 
 #[test]
-fn check_classic_6x6_1_solve() {
+fn solves_classic_6x6_puzzle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -40,7 +40,7 @@ fn check_classic_6x6_1_solve() {
 
 // https://sudoku-puzzles.net/sudoku-6x6-hard
 #[test]
-fn check_classic_6x6_2_hard_solve() {
+fn solves_classic_6x6_hard_puzzle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -76,7 +76,7 @@ fn check_classic_6x6_2_hard_solve() {
 // SM 2023 Round 2 - puzzle 1
 // https://logicmastersindia.com/live/score?contest=SM202302
 #[test]
-fn check_classic_6x6_3_hard_solve() {
+fn solves_classic_6x6_sm_2023_round_2_puzzle_1() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [

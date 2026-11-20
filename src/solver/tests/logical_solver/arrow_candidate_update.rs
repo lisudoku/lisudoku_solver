@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_arrow_candidates_simple() {
+fn arrow_candidate_update_eliminates_simple_arrow_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_arrows(
       [
@@ -50,7 +50,7 @@ fn check_arrow_candidates_simple() {
 }
 
 #[test]
-fn check_arrow_candidates_independent_arrow_cells_fixed_circle() {
+fn arrow_candidate_update_uses_fixed_circle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [ FixedNumber::new(1, 4, 2) ]
@@ -91,7 +91,7 @@ fn check_arrow_candidates_independent_arrow_cells_fixed_circle() {
 }
 
 #[test]
-fn check_arrow_candidates_2_digit_circle_horizontal() {
+fn arrow_candidate_update_handles_horizontal_two_cell_circle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [ FixedNumber::new(6, 6, 5), FixedNumber::new(7, 7, 9) ]
@@ -125,7 +125,7 @@ fn check_arrow_candidates_2_digit_circle_horizontal() {
 }
 
 #[test]
-fn check_arrow_candidates_2_digit_circle_vertical() {
+fn arrow_candidate_update_handles_vertical_two_cell_circle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [ FixedNumber::new(3, 0, 1) ]
@@ -159,7 +159,7 @@ fn check_arrow_candidates_2_digit_circle_vertical() {
 }
 
 #[test]
-fn check_arrow_candidates_long() {
+fn arrow_candidate_update_eliminates_long_arrow_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [ FixedNumber::new(0, 3, 1), FixedNumber::new(5, 8, 1) ]

@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints}};
 
 #[test]
-fn check_wrong_primary_diagonal() {
+fn check_solved_rejects_primary_diagonal_value_conflict() {
   let constraints = SudokuConstraints::new(4).with_primary_diagonal();
   let grid = Grid(vec![
     vec![ 2, 1, 3, 4 ],
@@ -24,7 +24,7 @@ fn check_wrong_primary_diagonal() {
 }
 
 #[test]
-fn check_wrong_secondary_diagonal() {
+fn check_solved_rejects_secondary_diagonal_value_conflict() {
   let constraints = SudokuConstraints::new(4).with_secondary_diagonal();
   let grid = Grid(vec![
     vec![ 2, 1, 3, 4 ],
@@ -47,7 +47,7 @@ fn check_wrong_secondary_diagonal() {
 }
 
 #[test]
-fn check_correct_both_diagonals() {
+fn check_solved_accepts_valid_grid_with_both_diagonals() {
   let constraints = SudokuConstraints::new(4).with_diagonals();
   let grid = Grid(vec![
     vec![ 2, 1, 4, 3 ],

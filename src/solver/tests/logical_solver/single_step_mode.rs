@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::Techniq
 use itertools::Itertools;
 
 #[test]
-fn check_single_step_mode_all_techniques() {
+fn single_step_mode_runs_all_configured_techniques() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -23,7 +23,7 @@ fn check_single_step_mode_all_techniques() {
 }
 
 #[test]
-fn check_single_step_mode_hidden_singles() {
+fn single_step_mode_runs_only_hidden_singles() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -42,7 +42,7 @@ fn check_single_step_mode_hidden_singles() {
 }
 
 #[test]
-fn check_single_step_mode_naked_singles() {
+fn single_step_mode_runs_only_naked_singles() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

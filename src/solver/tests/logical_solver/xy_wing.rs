@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, xy_wing::XYWing}}, types::{CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_xy_wing() {
+fn xy_wing_eliminates_candidate() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -53,7 +53,7 @@ fn check_xy_wing() {
 }
 
 #[test]
-fn check_xy_wing_no_affected_cells() {
+fn xy_wing_skips_when_no_eliminations() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -85,8 +85,9 @@ fn check_xy_wing_no_affected_cells() {
   assert!(steps.is_empty());
 }
 
+// 000456789000123000000000123321000000000000000000000000000000000000000000000000000
 #[test]
-fn check_xy_wing_on_row_no_affected_cells() {
+fn xy_wing_skips_if_xyz_are_on_same_row() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

@@ -3,7 +3,7 @@ use std::vec;
 use ntest::timeout;
 
 #[test]
-fn check_adhoc_naked_sets_antiknight_4x4() {
+fn adhoc_naked_set_finds_antiknight_pair_4x4() {
   let fixed_numbers: Vec<FixedNumber> = vec![
     FixedNumber::new(2, 0, 1), FixedNumber::new(2, 1, 2), FixedNumber::new(3, 2, 2),
   ];
@@ -36,7 +36,7 @@ fn check_adhoc_naked_sets_antiknight_4x4() {
 }
 
 #[test]
-fn check_adhoc_naked_sets_diagonal_full_4x4() {
+fn adhoc_naked_set_skips_full_diagonal_4x4() {
   let fixed_numbers = Grid::from_string("
     0312
     2034
@@ -52,7 +52,7 @@ fn check_adhoc_naked_sets_diagonal_full_4x4() {
 }
 
 #[test]
-fn check_adhoc_naked_sets_thermo_4x4_1() {
+fn adhoc_naked_set_finds_thermo_pair_4x4() {
   let fixed_numbers: Vec<FixedNumber> = vec![
     FixedNumber::new(0, 1, 2), FixedNumber::new(1, 1, 1), FixedNumber::new(1, 3, 2),
   ];
@@ -89,7 +89,7 @@ fn check_adhoc_naked_sets_thermo_4x4_1() {
 }
 
 #[test]
-fn check_adhoc_naked_sets_diagonal_6x6_1() {
+fn adhoc_naked_set_finds_diagonal_pair_6x6() {
   let fixed_numbers: Vec<FixedNumber> = vec![
     FixedNumber::new(5, 0, 1), FixedNumber::new(4, 1, 2), FixedNumber::new(3, 2, 3),
     FixedNumber::new(5, 5, 3), FixedNumber::new(3, 5, 1), FixedNumber::new(3, 3, 2),
@@ -120,7 +120,7 @@ fn check_adhoc_naked_sets_diagonal_6x6_1() {
 }
 
 #[test]
-fn check_adhoc_naked_sets_thermo_6x6_peers() {
+fn adhoc_naked_set_finds_thermo_triple_6x6() {
   let fixed_numbers: Vec<FixedNumber> = vec![
     FixedNumber::new(1, 0, 3), FixedNumber::new(1, 4, 2), FixedNumber::new(1, 5, 1),
   ];
@@ -161,7 +161,7 @@ fn check_adhoc_naked_sets_thermo_6x6_peers() {
 }
 
 #[test]
-fn check_adhoc_naked_sets_antiknight_9x9() {
+fn adhoc_naked_set_finds_antiknight_pair_9x9() {
   let fixed_numbers: Vec<FixedNumber> = vec![
     FixedNumber::new(7, 0, 9), FixedNumber::new(7, 1, 8), FixedNumber::new(7, 2, 7),
     FixedNumber::new(7, 3, 6), FixedNumber::new(7, 7, 5), FixedNumber::new(7, 8, 4),
@@ -194,7 +194,7 @@ fn check_adhoc_naked_sets_antiknight_9x9() {
 
 #[test]
 #[timeout(1000)]
-fn check_adhoc_naked_sets_empty_antiknight_9x9() {
+fn adhoc_naked_set_skips_empty_antiknight_9x9() {
   let constraints = SudokuConstraints::new(9).with_anti_knight();
   let mut solver = LogicalSolver::new(constraints);
   solver.apply_step(&mut CandidateInitialization.run(&solver).first().unwrap());
@@ -206,7 +206,7 @@ fn check_adhoc_naked_sets_empty_antiknight_9x9() {
 // https://logicmastersindia.com/live/?contest=M202501S puzzle 7
 // https://lisudoku.xyz/p/X2vLSy6lGcGaNTVlQ9iY
 #[test]
-fn check_adhoc_naked_sets_contest_puzzle_antiknight_9x9() {
+fn adhoc_naked_set_finds_antiknight_pair_contest_9x9() {
   let fixed_numbers = Grid::from_string("
     005024010
     024016005

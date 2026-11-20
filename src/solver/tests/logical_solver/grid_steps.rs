@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization}}, types::{Area, CellPosition, FixedNumber, SolutionStep, SudokuConstraints, Thermo}};
 
 #[test]
-fn check_grid_steps_without_candidates() {
+fn grid_steps_finds_hidden_single_without_candidates() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -29,7 +29,7 @@ fn check_grid_steps_without_candidates() {
 }
 
 #[test]
-fn check_grid_steps_with_candidates() {
+fn grid_steps_finds_hidden_single_with_candidates() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -62,7 +62,7 @@ fn check_grid_steps_with_candidates() {
 }
 
 #[test]
-fn check_grid_steps_with_anti_knight_affected_cells() {
+fn grid_steps_returns_antiknight_affected_cells() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -104,7 +104,7 @@ fn check_grid_steps_with_anti_knight_affected_cells() {
 }
 
 #[test]
-fn check_grid_steps_overlapping_thermos_affected_cells() {
+fn grid_steps_returns_overlapping_thermo_affected_cells() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [

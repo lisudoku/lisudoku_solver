@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::TechniqueKind}, types::{CellPosition, FixedNumber, KropkiDot, Palindrome, SolutionType, SudokuConstraints, Thermo}};
 
 #[test]
-fn check_hint_mode_kropki() {
+fn hint_mode_runs_until_finds_grid_step_in_kropki() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -31,7 +31,7 @@ fn check_hint_mode_kropki() {
 }
 
 #[test]
-fn check_hint_mode_palindrome() {
+fn hint_mode_runs_until_finds_grid_step_in_palindrome() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [ FixedNumber::new(1, 2, 3) ]
@@ -58,7 +58,7 @@ fn check_hint_mode_palindrome() {
 // https://github.com/lisudoku/lisudoku_solver/issues/68
 // Same as check_9x9_thermo_hard_solve but 2 given digits and in hint mode
 #[test]
-fn check_hint_mode_nishio() {
+fn hint_mode_runs_until_finds_grid_step_using_nishio() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

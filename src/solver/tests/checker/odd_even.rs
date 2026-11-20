@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints}};
 
 #[test]
-fn check_wrong_odd() {
+fn check_solved_rejects_even_value_in_odd_cell() {
   let constraints = SudokuConstraints::new(4)
     .with_even_cells(
       [
@@ -34,7 +34,7 @@ fn check_wrong_odd() {
 }
 
 #[test]
-fn check_wrong_even() {
+fn check_solved_rejects_odd_value_in_even_cell() {
   let constraints = SudokuConstraints::new(4)
     .with_even_cells(
       [
@@ -67,7 +67,7 @@ fn check_wrong_even() {
 }
 
 #[test]
-fn check_solved_grid() {
+fn check_solved_accepts_valid_odd_even_grid() {
   let constraints = SudokuConstraints::new(4)
     .with_even_cells(
       [

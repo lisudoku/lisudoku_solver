@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_kropki_negative_row_consecutive() {
+fn kropki_pair_candidate_update_eliminates_non_consecutive_candidate() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [

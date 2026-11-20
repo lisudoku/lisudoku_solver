@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 
 // https://www.sudopedia.org/wiki/2-String_Kite
 #[test]
-fn check_turbot_fish_2_string_kite() {
+fn turbot_fish_finds_two_string_kite() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

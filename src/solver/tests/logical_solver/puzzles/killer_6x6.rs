@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://uploads-ssl.webflow.com/62793457876c001d28edf162/6348945a45b06acb414391b7_WSC_2022_IB_v2.1.pdf
 #[test]
-fn check_killer_6x6_1_solve() {
+fn solves_killer_6x6_wsc_2022_ib_puzzle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [

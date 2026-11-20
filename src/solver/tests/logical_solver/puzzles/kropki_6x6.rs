@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://uploads-ssl.webflow.com/62793457876c001d28edf162/6348945a45b06acb414391b7_WSC_2022_IB_v2.1.pdf
 #[test]
-fn check_kropki_6x6_1_solve() {
+fn solves_kropki_6x6_wsc_2022_ib_puzzle() {
   // Added without negative condition, it is not needed
   let constraints = SudokuConstraints::new(6)
     .with_kropki_dots(
@@ -57,7 +57,7 @@ fn check_kropki_6x6_1_solve() {
 }
 
 #[test]
-fn check_kropki_6x6_negative_condition_solve() {
+fn solves_kropki_6x6_with_negative_condition() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [ FixedNumber::new(0, 0, 6) ]

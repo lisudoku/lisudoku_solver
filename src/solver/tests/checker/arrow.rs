@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, Arrow, CellPosition, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints}};
 
 #[test]
-fn check_wrong_arrow() {
+fn check_solved_rejects_arrow_with_wrong_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_arrows(
       [
@@ -34,7 +34,7 @@ fn check_wrong_arrow() {
 }
 
 #[test]
-fn check_correct_arrow() {
+fn check_solved_accepts_correct_arrow() {
   let constraints = SudokuConstraints::new(4)
     .with_arrows(
       [
@@ -58,7 +58,7 @@ fn check_correct_arrow() {
 }
 
 #[test]
-fn check_wrong_oval_arrow() {
+fn check_solved_rejects_oval_arrow_with_wrong_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_arrows(
       [
@@ -94,7 +94,7 @@ fn check_wrong_oval_arrow() {
 }
 
 #[test]
-fn check_correct_oval_arrow() {
+fn check_solved_accepts_correct_oval_arrow() {
   let constraints = SudokuConstraints::new(4)
     .with_arrows(
       [
@@ -121,7 +121,7 @@ fn check_correct_oval_arrow() {
 }
 
 #[test]
-fn check_partial_arrow() {
+fn check_partially_solved_accepts_arrow_with_blank_cells() {
   let constraints = SudokuConstraints::new(4)
     .with_arrows(
       [
@@ -145,7 +145,7 @@ fn check_partial_arrow() {
 }
 
 #[test]
-fn check_partial_wrong_arrows() {
+fn check_partially_solved_rejects_second_arrow_with_wrong_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_arrows(
       [

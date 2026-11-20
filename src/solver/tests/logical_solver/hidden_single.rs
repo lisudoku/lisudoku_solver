@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_hidden_single_in_region() {
+fn hidden_single_finds_in_region() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -31,7 +31,7 @@ fn check_hidden_single_in_region() {
 }
 
 #[test]
-fn check_hidden_single_on_row() {
+fn hidden_single_finds_in_row() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -65,7 +65,7 @@ fn check_hidden_single_on_row() {
 }
 
 #[test]
-fn check_hidden_single_on_col() {
+fn hidden_single_finds_in_column() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -98,7 +98,7 @@ fn check_hidden_single_on_col() {
 }
 
 #[test]
-fn check_hidden_single_in_region_with_candidates() {
+fn hidden_single_uses_existing_candidates_in_region() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -124,7 +124,7 @@ fn check_hidden_single_in_region_with_candidates() {
 }
 
 #[test]
-fn check_hidden_single_using_anti_knight_1() {
+fn hidden_single_uses_antiknight_peers() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -164,7 +164,7 @@ fn check_hidden_single_using_anti_knight_1() {
 }
 
 #[test]
-fn check_hidden_single_using_anti_knight_2() {
+fn hidden_single_uses_antiknight_peers_2() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -199,7 +199,7 @@ fn check_hidden_single_using_anti_knight_2() {
 }
 
 #[test]
-fn check_hidden_single_anti_king() {
+fn hidden_single_uses_antiking_peers() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [ FixedNumber::new(3, 1, 2), FixedNumber::new(5, 0, 3) ]

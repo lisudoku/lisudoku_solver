@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, thermo_naked_single::ThermoNakedSingle}}, types::{CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_thermo_steps() {
+fn thermo_naked_single_set_value() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -41,7 +41,7 @@ fn check_thermo_steps() {
 }
 
 #[test]
-fn check_full_thermo() {
+fn thermo_naked_single_skips_fully_filled_thermo() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

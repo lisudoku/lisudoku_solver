@@ -2,10 +2,10 @@ use ntest::timeout;
 
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition, FixedNumber, Grid, SolutionType, SudokuConstraints, Thermo}};
 
+// UK Sudoku Championship 2022 booklet - 9x9 thermo https://ukpuzzles.org/file_download.php?fileid=247&md5=c200e06d8822177932d906103919ceba
 #[test]
 #[timeout(2000)]
-fn check_9x9_thermo_medium_solve() {
-  // UK Sudoku Championship 2022 booklet - 9x9 thermo https://ukpuzzles.org/file_download.php?fileid=247&md5=c200e06d8822177932d906103919ceba
+fn solves_thermo_9x9_uk_2022_ib_medium_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -95,11 +95,11 @@ fn check_9x9_thermo_medium_solve() {
       vec![ 8, 4, 1, 2, 3, 5, 6, 7, 9 ],
     ])
   );
-  insta::assert_yaml_snapshot!("check_9x9_thermo_medium_solve", result.steps);
+  insta::assert_yaml_snapshot!("solves_thermo_9x9_uk_2022_ib_medium_puzzle", result.steps);
 }
 
 #[test]
-fn check_9x9_thermo_no_solution() {
+fn finds_no_solution_for_thermo_9x9_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [FixedNumber::new(8, 1, 9)]
@@ -127,7 +127,7 @@ fn check_9x9_thermo_no_solution() {
 // https://github.com/lisudoku/lisudoku_solver/issues/68
 #[test]
 #[timeout(2000)]
-fn check_9x9_thermo_hard_solve() {
+fn solves_thermo_9x9_hard_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_thermos(
       [
@@ -188,5 +188,5 @@ fn check_9x9_thermo_hard_solve() {
       vec![ 4, 1, 9, 7, 8, 2, 3, 5, 6 ],
     ])
   );
-  insta::assert_yaml_snapshot!("check_9x9_thermo_hard_solve", result.steps);
+  insta::assert_yaml_snapshot!("solves_thermo_9x9_hard_puzzle", result.steps);
 }

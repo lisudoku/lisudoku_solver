@@ -1,7 +1,7 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition, FixedNumber, Grid, KropkiDot, SolutionType, SudokuConstraints}};
 
 #[test]
-fn check_kropki_4x4_1_solve() {
+fn solves_kropki_4x4_puzzle() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [ FixedNumber::new(3, 0, 4) ]
@@ -32,7 +32,7 @@ fn check_kropki_4x4_1_solve() {
 }
 
 #[test]
-fn check_kropki_4x4_no_solution_solve() {
+fn finds_no_solution_for_kropki_4x4_puzzle() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

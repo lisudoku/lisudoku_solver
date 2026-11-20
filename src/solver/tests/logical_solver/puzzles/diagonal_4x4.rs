@@ -1,7 +1,7 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber, Grid, SolutionType, SudokuConstraints}};
 
 #[test]
-fn check_diagonal_4x4_1_solve() {
+fn solves_diagonal_4x4_puzzle_1() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -27,7 +27,7 @@ fn check_diagonal_4x4_1_solve() {
 }
 
 #[test]
-fn check_diagonal_4x4_2_solve() {
+fn solves_diagonal_4x4_puzzle_2() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

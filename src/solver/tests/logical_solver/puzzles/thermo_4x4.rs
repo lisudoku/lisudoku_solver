@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://github.com/lisudoku/lisudoku_solver/issues/6
 #[test]
-fn check_thermo_4x4_edge_1_solve() {
+fn solves_thermo_4x4_puzzle() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [FixedNumber::new(3, 3, 2)]

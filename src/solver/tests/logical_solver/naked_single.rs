@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, naked_single::NakedSingle}}, types::{Area, CellPosition, FixedNumber, Grid, SolutionStep, SudokuConstraints}};
 
 #[test]
-fn check_naked_single_without_candidates() {
+fn naked_single_sets_value_without_initialized_candidates() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -32,7 +32,7 @@ fn check_naked_single_without_candidates() {
 }
 
 #[test]
-fn check_naked_single_with_candidates() {
+fn naked_single_sets_value_with_initialized_candidates() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -70,7 +70,7 @@ fn check_naked_single_with_candidates() {
 }
 
 #[test]
-fn check_naked_single_using_anti_knight_without_candidates() {
+fn naked_single_uses_antiknight_peers_without_candidates() {
   let grid_size = 9;
   let fixed_numbers = vec![
     FixedNumber::new(0, 0, 1),
@@ -105,7 +105,7 @@ fn check_naked_single_using_anti_knight_without_candidates() {
 }
 
 #[test]
-fn check_naked_single_using_anti_knight_lots_of_peers_without_candidates() {
+fn naked_single_uses_many_antiknight_peers_without_candidates() {
   let grid_size = 4;
   let fixed_numbers = Grid::from_string("
     1243

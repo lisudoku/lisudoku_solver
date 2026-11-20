@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://logicmastersindia.com/live/?contest=SM202301
 #[test]
-fn check_odd_even_6x6_1_solve() {
+fn solves_odd_even_6x6_puzzle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [

@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber,
 
 // https://youtu.be/tHXXCW15bsk
 #[test]
-fn check_anti_knight_9x9_1_solve() {
+fn solves_anti_knight_9x9_youtube_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -51,7 +51,7 @@ fn check_anti_knight_9x9_1_solve() {
 
 // https://www.funwithpuzzles.com/2018/02/no-knight-step-sudoku-puzzles.html
 #[test]
-fn check_anti_knight_9x9_2_solve() {
+fn solves_anti_knight_9x9_fun_with_puzzles_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

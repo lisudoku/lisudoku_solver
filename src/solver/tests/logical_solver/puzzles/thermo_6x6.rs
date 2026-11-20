@@ -1,8 +1,8 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition, FixedNumber, Grid, SolutionType, SudokuConstraints, Thermo}};
 
+// WSC booklet 6x6 thermo https://uploads-ssl.webflow.com/62793457876c001d28edf162/6348945a45b06acb414391b7_WSC_2022_IB_v2.1.pdf
 #[test]
-fn check_thermo_6x6_1_solve() {
-  // WSC booklet 6x6 thermo https://uploads-ssl.webflow.com/62793457876c001d28edf162/6348945a45b06acb414391b7_WSC_2022_IB_v2.1.pdf
+fn solves_thermo_6x6_wsc_2022_ib_puzzle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -67,7 +67,7 @@ fn check_thermo_6x6_1_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/4
 #[test]
-fn check_thermo_6x6_2_solve() {
+fn solves_thermo_6x6_puzzle_2() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -113,7 +113,7 @@ fn check_thermo_6x6_2_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/3
 #[test]
-fn check_thermo_6x6_3_solve() {
+fn solves_thermo_6x6_puzzle_3() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -153,7 +153,7 @@ fn check_thermo_6x6_3_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/7
 #[test]
-fn check_thermo_6x6_4_solve() {
+fn solves_thermo_6x6_puzzle_4() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -190,7 +190,7 @@ fn check_thermo_6x6_4_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/8
 #[test]
-fn check_thermo_6x6_5_solve() {
+fn solves_thermo_6x6_puzzle_5() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -229,7 +229,7 @@ fn check_thermo_6x6_5_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/9
 #[test]
-fn check_thermo_6x6_6_solve() {
+fn solves_thermo_6x6_puzzle_6() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [
@@ -280,7 +280,7 @@ fn check_thermo_6x6_6_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/10
 #[test]
-fn check_thermo_6x6_7_solve() {
+fn solves_thermo_6x6_puzzle_7() {
   let constraints = SudokuConstraints::new(6)
     .with_thermos(
       [

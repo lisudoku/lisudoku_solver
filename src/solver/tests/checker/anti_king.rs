@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints}};
 
 #[test]
-fn check_anti_king_correct() {
+fn check_solved_accepts_valid_anti_king_grid() {
   let constraints = SudokuConstraints::new(6).with_anti_king();
   let grid = Grid(vec![
     vec![ 4, 5, 1, 3, 2, 6 ],
@@ -17,7 +17,7 @@ fn check_anti_king_correct() {
 }
 
 #[test]
-fn check_anti_king_wrong_1() {
+fn check_solved_rejects_king_adjacent_conflict() {
   let constraints = SudokuConstraints::new(4).with_anti_king();
   let grid = Grid(vec![
     vec![ 1, 2, 4, 3 ],
@@ -40,7 +40,7 @@ fn check_anti_king_wrong_1() {
 }
 
 #[test]
-fn check_anti_king_wrong_2() {
+fn check_partially_solved_rejects_cell_without_candidates() {
   let constraints = SudokuConstraints::new(4).with_anti_king();
   let grid = Grid(vec![
     vec![ 1, 2, 4, 3 ],

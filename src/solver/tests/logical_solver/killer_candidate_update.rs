@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_killer_candidates_single_unfixed() {
+fn killer_candidate_update_limits_single_cell_cage() {
   let constraints = SudokuConstraints::new(9)
     .with_killer_cages(
       [
@@ -31,7 +31,7 @@ fn check_killer_candidates_single_unfixed() {
 }
 
 #[test]
-fn check_killer_candidates_single_fixed() {
+fn killer_candidate_update_skips_satisfied_single_cell_cage() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers([ FixedNumber::new(0, 0, 5) ])
     .with_killer_cages(
@@ -50,7 +50,7 @@ fn check_killer_candidates_single_fixed() {
 }
 
 #[test]
-fn check_killer_candidates_pair_1() {
+fn killer_candidate_update_limits_pair_cage() {
   let constraints = SudokuConstraints::new(9)
     .with_killer_cages(
       [
@@ -86,7 +86,7 @@ fn check_killer_candidates_pair_1() {
 }
 
 #[test]
-fn check_killer_candidates_pair_2() {
+fn killer_candidate_update_limits_pair_cage_2() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers([ FixedNumber::new(0, 0, 1) ])
     .with_killer_cages(

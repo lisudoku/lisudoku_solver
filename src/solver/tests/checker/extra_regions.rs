@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, Region, SudokuConstraints}};
 
 #[test]
-fn check_extra_regions_wrong() {
+fn check_solved_rejects_extra_region_value_conflict() {
   let constraints = SudokuConstraints::new(4)
     .with_extra_regions(
       [
@@ -32,7 +32,7 @@ fn check_extra_regions_wrong() {
 }
 
 #[test]
-fn check_extra_regions_solved_grid() {
+fn check_solved_accepts_valid_extra_region() {
   let constraints = SudokuConstraints::new(4)
     .with_extra_regions(
       [

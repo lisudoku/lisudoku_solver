@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, naked_set::NakedSet}}, types::{Area, CellPosition, FixedNumber, SolutionStep, SudokuConstraints}};
 
 #[test]
-fn check_naked_pairs_with_affected_cells() {
+fn naked_pair_eliminates_pair_values_from_peers() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -39,7 +39,7 @@ fn check_naked_pairs_with_affected_cells() {
 }
 
 #[test]
-fn check_naked_pairs_no_affected_cells() {
+fn naked_pair_skips_when_no_peer_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

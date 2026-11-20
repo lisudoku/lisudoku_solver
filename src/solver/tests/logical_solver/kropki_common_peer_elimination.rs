@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 
 // N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wCYAaETUgd3wBWAL7cAbgEMWSGENElyVGvTxNW%2BAGzdeAvABZRISdNl528kGQrU6DEMzZnt%2FfAfFSZ%2BAOwWrS26r26nhaPC54Iu4m%2BADMwgC63ADmmBBwAMoQAF6mAJzcANa8xAUQACKklLiETDAsLACMdg74AAzOunHcjHUs7M3BDR2xhnCVACoAnsSmIADCdNgwjEjUYrIWPfVNgS147WGdhlt9A44HOq6jE9OzC7RLK2sb8cJAA%3D%3D%3D
 #[test]
-fn check_common_peer_elimination_kropki_1() {
+fn kropki_common_peer_elimination_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

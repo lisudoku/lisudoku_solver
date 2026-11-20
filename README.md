@@ -12,7 +12,7 @@ Join the [discord server](https://discord.gg/SGV8TQVSeT).
 
 All tests `cargo test -- --nocapture`
 
-Individual test `cargo test check_6x6_solve -- --nocapture`
+Individual test `cargo test solves_classic_6x6_puzzle -- --nocapture`
 
 Manage test snapshots through `cargo insta review`
 
@@ -34,6 +34,6 @@ npm publish
 
 `cargo install samply`
 
-`cargo test check_kropki_9x9_3_solve --no-run` => it prints the binary name
+`cargo test solves_kropki_9x9_gp_2023_round_1_puzzle --no-run` => it prints the binary name
 
-`samply record ./target/debug/deps/lisudoku_solver-37740d53752b58bd check_kropki_9x9_3_solve --nocapture`
+`samply record ./target/debug/deps/lisudoku_solver-37740d53752b58bd solves_kropki_9x9_gp_2023_round_1_puzzle --nocapture`

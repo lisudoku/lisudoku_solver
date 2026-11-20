@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, hidden_set::HiddenSet}}, types::{CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_hidden_triples() {
+fn hidden_triple_narrows_candidates_to_triple() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -34,7 +34,7 @@ fn check_hidden_triples() {
 }
 
 #[test]
-fn check_hidden_triples_no_affected_cells() {
+fn hidden_triple_skips_when_no_narrowing() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

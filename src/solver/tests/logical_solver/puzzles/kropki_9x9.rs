@@ -4,7 +4,7 @@ use ntest::timeout;
 // https://gp.worldpuzzle.org/sites/default/files/Puzzles/2023/2023_SudokuRound1_IB.pdf
 #[test]
 #[timeout(6000)]
-fn check_kropki_9x9_1_solve() {
+fn solves_kropki_9x9_gp_2023_round_1_ib_puzzle() {
   let grid_size = 9;
   let constraints = SudokuConstraints::new(grid_size)
     .with_kropki_dots(
@@ -72,12 +72,12 @@ fn check_kropki_9x9_1_solve() {
       vec![ 9, 4, 3, 8, 1, 7, 2, 6, 5 ],
     ])
   );
-  insta::assert_yaml_snapshot!("check_kropki_9x9_1_solve", result.steps);
+  insta::assert_yaml_snapshot!("solves_kropki_9x9_gp_2023_round_1_ib_puzzle", result.steps);
 }
 
 // https://ukpuzzles.org/file_download.php?fileid=247&md5=c200e06d8822177932d906103919ceba
 #[test]
-fn check_kropki_9x9_2_solve() {
+fn solves_kropki_9x9_ukpuzzles_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -139,7 +139,7 @@ fn check_kropki_9x9_2_solve() {
 // 2023 Sudoku GP Round 1
 #[test]
 #[timeout(6000)]
-fn check_kropki_9x9_3_solve() {
+fn solves_kropki_9x9_gp_2023_round_1_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_kropki_dots(
       [
@@ -204,13 +204,13 @@ fn check_kropki_9x9_3_solve() {
       vec![ 9, 2, 3, 4, 5, 1, 7, 6, 8 ],
     ])
   );
-  insta::assert_yaml_snapshot!("check_kropki_9x9_3_solve", result.steps);
+  insta::assert_yaml_snapshot!("solves_kropki_9x9_gp_2023_round_1_puzzle", result.steps);
 }
 
 // https://lisudoku.xyz/solver?import=N4Ig5gTglgJgylAXgUxALgJwBoQGsID2ADrlACIEAuAzugNqgDGyANiwIzpMEvrs6EA7ugAMAXxzM2AJi4hGPdNIEFhacThhUAKgE8iqNCADCBAHbVkjAK6UoAN1QSmrDnIW80AZhVqN811k0bk8fECE%2BCRAtSj0DdBAKawAjFicsFzZOYPlFNAA2X1EoqRYgkPQAdiL1KJi4wxNzSxs7RxBnAKz3PIAOGv9S8tzPfvDVSM0dfUbTCytbB3TMtxyPURr2EsCez35xtS2p2JmEpNTlrtWK9U3tmV2Ng6U66fijc7SOjKvsm%2F2Imgjldhus0MpnkDXid3k15q0lt8Vn8Rnw7pIdms8gCJuDoQ0EnMWot2p1SiiwRDAcCho9vOjom9Zs0Fm1LuS6WFqfcypyatJ8acjETWYiya4KXlqpCaZibtLAQLjgThSyEaSfhysZ4qbilSC6bq1F5BbDPuyJXzIfradr0FzcSblUK4cS2UjfnSAKz8nmgvI%2ByFOxkw5nwkkW7p2tAKvV%2Bumx42msNusWay3RnFJjEPaNG%2B3JwlqiMerU3B3Zg3RgAsNWD9RdIvVkeuqPpQfj0Yr6GrhY%2BBBSX3FUZugcBwdto5qvedsKbJeHrbBhQ7Od50ZXgJnIZVrtFGuRdJE087%2FxPs5T%2B5bkr256rN3zaG3DbNA4upYz5bvk7b3bQXr7Pdmw%2FEc2zGLdTzAmoAIvItw3dRcbzRSEYPvNss3QfJAPnBD01AyloMgsE%2F1Ql9L2AxC6VrFCiIDQjYNVeC00PDd6LQsFE3QUimTON8hzwpc8k3XFUJ%2FZcaiwhigIXASkLQcCRNo0YJOw4tcJYs9IUk9i8kfbSyLg1MD09VitKUqoVKk80QMEzxhLUbSxKEmpKlUpjjLLNtOIKcyYxctyjOvI9%2FLXf1b0hVypJw5iTJuY8It8%2BLAV6AKrxsuSMJjXzH0indGzUmLPOIkKdNCGoUqigqPM%2FNtqMBXKnM8OrcQqvK5yqoLowUtQGrlKDIVagzGMC9KrWS3zmrUQaeP7QdOqnAbfPs9BptDQy0rEABdMQgA
 #[test]
 #[timeout(5_000)]
-fn check_kropki_9x9_4_solve() {
+fn solves_kropki_9x9_lisudoku_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_kropki_dots(
       [
@@ -298,5 +298,5 @@ fn check_kropki_9x9_4_solve() {
     }
     step.grid = None;
   }
-  insta::assert_yaml_snapshot!("check_kropki_9x9_4_solve", result.steps);
+  insta::assert_yaml_snapshot!("solves_kropki_9x9_lisudoku_puzzle", result.steps);
 }

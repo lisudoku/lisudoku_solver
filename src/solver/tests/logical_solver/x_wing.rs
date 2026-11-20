@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, x_wing::XWing}}, types::{Area, CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_x_wing_on_row() {
+fn x_wing_on_two_rows_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -57,7 +57,7 @@ fn check_x_wing_on_row() {
 }
 
 #[test]
-fn check_x_wing_on_row_3_possible_cells() {
+fn x_wing_skips_row_with_three_candidate_cells() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -84,7 +84,7 @@ fn check_x_wing_on_row_3_possible_cells() {
 }
 
 #[test]
-fn check_x_wing_on_col() {
+fn x_wing_on_two_columns_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -139,7 +139,7 @@ fn check_x_wing_on_col() {
 }
 
 #[test]
-fn check_x_wing_no_affected_cells() {
+fn x_wing_skips_when_no_cells_to_eliminate() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -177,7 +177,7 @@ fn check_x_wing_no_affected_cells() {
 }
 
 #[test]
-fn check_x_wing_same_box() {
+fn x_wing_skips_if_the_4_cells_in_same_region() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

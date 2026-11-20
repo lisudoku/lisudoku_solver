@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://ukpuzzles.org/file_download.php?fileid=247&md5=c200e06d8822177932d906103919ceba
 #[test]
-fn check_killer_9x9_1_solve() {
+fn solves_killer_9x9_ukpuzzles_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_killer_cages(
       [
@@ -189,7 +189,7 @@ fn check_killer_9x9_1_solve() {
 
 // https://www.killersudokuonline.com/tips.html
 #[test]
-fn check_killer_9x9_2_solve() {
+fn solves_killer_9x9_killer_sudoku_online_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_killer_cages(
       [

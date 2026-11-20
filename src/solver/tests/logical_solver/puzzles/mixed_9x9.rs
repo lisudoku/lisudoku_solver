@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://youtu.be/LwkNChSO2yE
 #[test]
-fn check_mixed_9x9_1_hard_solve() {
+fn solves_mixed_9x9_hard_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [FixedNumber::new(1, 3, 9)]

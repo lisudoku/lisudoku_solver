@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_kropki_chain_row_consecutive_unfixed() {
+fn kropki_chain_candidate_update_eliminates_candidates_in_row_consecutive_chain_unfixed() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -54,7 +54,7 @@ fn check_kropki_chain_row_consecutive_unfixed() {
 }
 
 #[test]
-fn check_kropki_chain_region_double_unfixed() {
+fn kropki_chain_candidate_update_eliminates_candidates_in_region_double_chain_unfixed() {
   let constraints = SudokuConstraints::new(9)
     .with_kropki_dots(
       [
@@ -106,7 +106,7 @@ fn check_kropki_chain_region_double_unfixed() {
 }
 
 #[test]
-fn check_kropki_chain_row_consecutive_fixed() {
+fn kropki_chain_candidate_update_eliminates_candidates_in_row_consecutive_chain_fixed() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers([ FixedNumber::new(0, 0, 3) ])
     .with_kropki_dots(

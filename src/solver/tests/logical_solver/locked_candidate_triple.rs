@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, locked_candidate_set::LockedCandidateSet}}, types::{Area, CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_locked_candidates_triples() {
+fn locked_candidate_triple_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -38,7 +38,7 @@ fn check_locked_candidates_triples() {
 }
 
 #[test]
-fn check_locked_candidates_triples_no_affected_cells() {
+fn locked_candidate_triple_skips_when_no_eliminations() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::Techniq
 
 // https://github.com/lisudoku/lisudoku_solver/issues/65#issue-1926328789 WSC IB
 #[test]
-fn check_palindrome_9x9_1_solve() {
+fn solves_palindrome_9x9_wsc_ib_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -56,7 +56,7 @@ fn check_palindrome_9x9_1_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/65#issuecomment-1928514241
 #[test]
-fn check_palindrome_9x9_2_solve() {
+fn solves_palindrome_9x9_puzzle_2() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -105,7 +105,7 @@ fn check_palindrome_9x9_2_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/65#issuecomment-2016619325
 #[test]
-fn check_palindrome_9x9_3_solve() {
+fn solves_palindrome_9x9_puzzle_3() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -157,7 +157,7 @@ fn check_palindrome_9x9_3_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/65#issuecomment-2021598373
 #[test]
-fn check_palindrome_9x9_4_solve() {
+fn solves_palindrome_9x9_puzzle_4() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -208,7 +208,7 @@ fn check_palindrome_9x9_4_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/65#issuecomment-2171772917
 #[test]
-fn check_palindrome_9x9_5_solve() {
+fn solves_palindrome_9x9_puzzle_5() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -259,7 +259,7 @@ fn check_palindrome_9x9_5_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/65#issuecomment-2171781242
 #[test]
-fn check_palindrome_9x9_6_solve() {
+fn solves_palindrome_9x9_puzzle_6() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

@@ -1,7 +1,7 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber, Grid, SolutionType, SudokuConstraints}};
 
 #[test]
-fn check_anti_knight_6x6_1_solve() {
+fn solves_anti_knight_6x6_puzzle() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [

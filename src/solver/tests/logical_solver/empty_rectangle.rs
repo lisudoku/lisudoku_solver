@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, empty_rectangle::EmptyRectangle}}, types::{Area, CellPosition, FixedNumber, SolutionStep, SudokuConstraints}};
 
 #[test]
-fn check_empty_rectangles_with_affected_cells_1() {
+fn empty_rectangle_eliminates_candidate() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -36,7 +36,7 @@ fn check_empty_rectangles_with_affected_cells_1() {
 }
 
 #[test]
-fn check_empty_rectangles_with_affected_cells_2() {
+fn empty_rectangle_eliminates_candidate_mirrored() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -63,7 +63,7 @@ fn check_empty_rectangles_with_affected_cells_2() {
 }
 
 #[test]
-fn check_empty_rectangles_with_no_affected_cells_1() {
+fn empty_rectangle_skips_when_candidate_already_eliminated() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -79,7 +79,7 @@ fn check_empty_rectangles_with_no_affected_cells_1() {
 }
 
 #[test]
-fn check_empty_rectangles_with_no_affected_cells_2() {
+fn empty_rectangle_skips_when_candidate_already_eliminated_2() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

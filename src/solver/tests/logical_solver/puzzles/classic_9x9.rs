@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::Techniq
 use ntest::timeout;
 
 #[test]
-fn check_classic_9x9_easy_solve() {
+fn solves_classic_9x9_easy_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -63,7 +63,7 @@ fn check_classic_9x9_easy_solve() {
 }
 
 #[test]
-fn check_classic_9x9_medium_solve() {
+fn solves_classic_9x9_medium_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -127,7 +127,7 @@ fn check_classic_9x9_medium_solve() {
 }
 
 #[test]
-fn check_classic_9x9_hard_solve() {
+fn solves_classic_9x9_hard_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -177,7 +177,7 @@ fn check_classic_9x9_hard_solve() {
 }
 
 #[test]
-fn check_classic_9x9_hard_xy_wing_solve() {
+fn solves_classic_9x9_hard_puzzle_with_xy_wing() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -227,7 +227,7 @@ fn check_classic_9x9_hard_xy_wing_solve() {
 }
 
 #[test]
-fn check_classic_9x9_hard_x_wing_solve() {
+fn solves_classic_9x9_hard_puzzle_with_x_wing() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -277,7 +277,7 @@ fn check_classic_9x9_hard_x_wing_solve() {
 }
 
 #[test]
-fn check_classic_9x9_hard_solve_with_solution() {
+fn solves_classic_9x9_hard_puzzle_to_known_solution() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -314,7 +314,7 @@ fn check_classic_9x9_hard_solve_with_solution() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/5
 #[test]
-fn check_classic_9x9_1_solve() {
+fn solves_classic_9x9_issue_5() {
   let fixed_numbers = vec![
     FixedNumber::new(0, 4, 5),
     FixedNumber::new(0, 6, 6),
@@ -376,7 +376,7 @@ fn check_classic_9x9_1_solve() {
 
 // https://github.com/lisudoku/lisudoku_solver/issues/2
 #[test]
-fn check_classic_9x9_2_conflicts_solve() {
+fn solves_classic_9x9_issue_2_with_conflicting_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -413,7 +413,7 @@ fn check_classic_9x9_2_conflicts_solve() {
 }
 
 #[test]
-fn check_classic_9x9_hard_empty_rectangles_solve() {
+fn solves_classic_9x9_hard_puzzle_with_empty_rectangles() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers_grid(
       &Grid(vec![
@@ -450,7 +450,7 @@ fn check_classic_9x9_hard_empty_rectangles_solve() {
 
 #[test]
 #[timeout(8000)]
-fn check_classic_9x9_empty_grid() {
+fn empty_classic_9x9_initializes_candidates_only() {
   let constraints = SudokuConstraints::new(9);
   let mut solver = LogicalSolver::new(constraints);
   let result = solver.solve();

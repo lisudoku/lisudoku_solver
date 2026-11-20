@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, kropki_advanced_candidate_update::KropkiAdvancedCandidateUpdate, kropki_chain_candidate_update::KropkiChainCandidateUpdate}}, types::{Area, CellPosition, FixedNumber, KropkiDot, SudokuConstraints}};
 
 #[test]
-fn check_kropki_advanced_candidates_1() {
+fn kropki_advanced_candidate_update_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -64,7 +64,7 @@ fn check_kropki_advanced_candidates_1() {
 }
 
 #[test]
-fn check_kropki_advanced_candidates_2() {
+fn kropki_advanced_candidate_update_eliminates_candidates_2() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -127,7 +127,7 @@ fn check_kropki_advanced_candidates_2() {
 }
 
 #[test]
-fn check_kropki_advanced_candidates_3() {
+fn kropki_advanced_candidate_update_eliminates_candidates_3() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -187,7 +187,7 @@ fn check_kropki_advanced_candidates_3() {
 }
 
 #[test]
-fn check_kropki_advanced_candidates_4() {
+fn kropki_advanced_candidate_update_eliminates_candidates_4() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -230,7 +230,7 @@ fn check_kropki_advanced_candidates_4() {
 
 // N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wCYAaETUgdw4BfbgDcAhiyQx8AFmElyVGvTxNW%2BAGzdeAvO2Ehxk6XgDs8kGQrU6DEMzZnt%2FIaIlT8ADgtWlt1fbqeJ7OuvpuxvgAnD6KNipqjiE8LnhyER54AMyx1sp2Dl6h%2BACsBkaZ6Qp5%2FolFKboa5e4mZZzVfgmBScVmzZF4TQC63ADmmBBwAMoQAF4mUdwA1rzESxAAIqSUuIRMMCwsAIwFQQAMvWcGjAcs7KeOR5cGcNsAKgCexCYgAMJ02BgjCQ1BE0gsN0OJwChTwFwa%2BCu3EhdweiN6Rxe7y%2BPy2SDQLHBQ0EQA
 #[test]
-fn kropki_advanced_candidates_no_duplicate_eliminations() {
+fn kropki_advanced_candidate_update_does_not_duplicate_eliminations() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

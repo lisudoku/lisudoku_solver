@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::TechniqueKind}, types::{Area, CellPosition, Grid, SolutionStep, SudokuConstraints}};
 
 #[test]
-fn check_grid_steps_priority() {
+fn grid_steps_prefers_simpler_elimination() {
   struct TestCase<'a> {
     grid: &'a str,
     expected: SolutionStep,

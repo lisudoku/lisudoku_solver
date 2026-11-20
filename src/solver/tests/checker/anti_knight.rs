@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints}};
 
 #[test]
-fn check_anti_knight_correct() {
+fn check_solved_accepts_valid_anti_knight_grid() {
   let constraints = SudokuConstraints::new(4).with_anti_knight();
   let grid = Grid(vec![
     vec![ 1, 2, 4, 3 ],
@@ -15,7 +15,7 @@ fn check_anti_knight_correct() {
 }
 
 #[test]
-fn check_anti_knight_wrong() {
+fn check_solved_rejects_knight_peer_conflict() {
   let constraints = SudokuConstraints::new(4).with_anti_knight();
   let grid = Grid(vec![
     vec![ 2, 1, 4, 3 ],
@@ -38,7 +38,7 @@ fn check_anti_knight_wrong() {
 }
 
 #[test]
-fn check_anti_knight_invalid_region() {
+fn check_partially_solved_rejects_region_missing_candidate() {
   let constraints = SudokuConstraints::new(4).with_anti_knight();
   let grid = Grid(vec![
     vec![ 1, 0, 0, 0 ],

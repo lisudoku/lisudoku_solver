@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, palindrome_candidate_update::PalindromeCandidateUpdate}}, types::{Area, CellPosition, FixedNumber, Palindrome, SudokuConstraints}};
 
 #[test]
-fn check_palindrome_candidates() {
+fn palindrome_candidate_update_eliminates_mirrored_values() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [FixedNumber::new(3, 0, 1), FixedNumber::new(3, 2, 2)]

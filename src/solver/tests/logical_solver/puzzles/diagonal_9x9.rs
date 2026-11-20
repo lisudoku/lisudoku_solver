@@ -50,7 +50,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber,
 
 // https://www.sudopedia.org/wiki/Sudoku-X
 #[test]
-fn check_diagonal_9x9_2_medium_solve() {
+fn solves_diagonal_9x9_medium_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::Techniq
 
 // https://gp.worldpuzzle.org/sites/default/files/Puzzles/2023/2023_SudokuRound7_IB.pdf puzzle 8
 #[test]
-fn check_arrow_9x9_1_solve() {
+fn solves_arrow_9x9_gp_2023_round_7_puzzle_8_ib() {
   let constraints = SudokuConstraints::new(9)
     .with_arrows(
       [
@@ -102,7 +102,7 @@ fn check_arrow_9x9_1_solve() {
 // Reaaally long arrow with 2 circle cells and 12 arrow cells
 // N4IghgThD2DuDOIBcBtUkawMIFMA2eiqoAxtHsgGwA0ImyADAL7WnnICst9SzAurRIBLCCTw5cBImhBkKSGnTjIAjEz4t0UOJMLIZczt2VI1rWeyQAWY7FWaL8gMy37A2SLET8e4o6qupuoOGDo%2B0mzyDIFODoamMXGWAEyJ5vEuSnbW6oKe4roR%2FryByUnyKqXB5qHY4fqRyDZZyLHplpk8bY1IqS057fJ9PBy5HqIF9X4ZVYNNVRo12nVSDcVc%2Fd3rgVblRv2j7sIT3qvTlhs8ZYtamIVr8QAcsz3P%2FWpH%2Bae%2BBpaKV3skAB2BYhZb3c7yS4mSiA6HZIFjY5eCG%2FeT%2FEyHMF3KZo5Ag%2FqwuZIN48RHE0kmR6Agk8anEjHZek9eHIZnFZp0wGdKmA4a84mVfrs%2BLRYWAsVkpFfVE9WmYwGU7JYpY4s54hIHQFCni7T4nWXFSUw6q3MLqnr87JEno862Azkm%2FUo3E9HUmRE3cDg13FO34vmBT15A2%2B%2BKOhHBdwAcwgQgAJgBlIQALxwyAAnEwgA%3D
 #[test]
-fn check_arrow_9x9_2_solve() {
+fn solves_arrow_9x9_long_arrow_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_arrows(
       [
@@ -213,7 +213,7 @@ fn check_arrow_9x9_2_solve() {
 // https://gp.worldpuzzle.org/sites/default/files/Puzzles/2023/2023_SudokuRound7.pdf puzzle 8
 // https://lisudoku.xyz/p/9q70tmwBmkpjvXIBck8j
 #[test]
-fn check_arrow_9x9_3_solve() {
+fn solves_arrow_9x9_gp_2023_round_7_puzzle_8() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [ FixedNumber::new(0, 3, 1), FixedNumber::new(5, 8, 1) ]

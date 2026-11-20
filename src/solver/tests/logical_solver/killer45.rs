@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 use itertools::Itertools;
 
 #[test]
-fn check_killer45_row() {
+fn killer45_eliminates_from_row_remainder() {
   let constraints = SudokuConstraints::new(6)
     .with_killer_cages(
       [
@@ -35,7 +35,7 @@ fn check_killer45_row() {
 }
 
 #[test]
-fn check_killer45_region() {
+fn killer45_eliminates_from_region_remainder() {
   let constraints = SudokuConstraints::new(9)
     .with_killer_cages(
       [
@@ -71,7 +71,7 @@ fn check_killer45_region() {
 }
 
 #[test]
-fn check_killer45_col_with_fixed_digits() {
+fn killer45_eliminates_from_column_with_fixed_digits() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [ FixedNumber::new(0, 1, 3), FixedNumber::new(5, 1, 2) ]
@@ -103,7 +103,7 @@ fn check_killer45_col_with_fixed_digits() {
 }
 
 #[test]
-fn check_killer45_col_partial_cages() {
+fn killer45_eliminates_from_column_with_partial_cages() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

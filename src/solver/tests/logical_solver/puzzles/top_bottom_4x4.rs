@@ -1,7 +1,7 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber, Grid, SolutionType, SudokuConstraints}};
 
 #[test]
-fn check_top_bottom_4x4_1() {
+fn solves_top_bottom_4x4_puzzle() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -26,7 +26,7 @@ fn check_top_bottom_4x4_1() {
 }
 
 #[test]
-fn check_top_bottom_4x4_no_solution() {
+fn finds_no_solution_for_top_bottom_4x4() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

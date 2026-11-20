@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://github.com/lisudoku/lisudoku_solver/issues/32
 #[test]
-fn check_odd_even_9x9_1_solve() {
+fn solves_odd_even_9x9_issue_32() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -58,7 +58,7 @@ fn check_odd_even_9x9_1_solve() {
 
 // https://gp.worldpuzzle.org/sites/default/files/Puzzles/2023/2023_SudokuRound1.pdf
 #[test]
-fn check_odd_even_9x9_2_solve() {
+fn solves_odd_even_9x9_gp_2023_round_1_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

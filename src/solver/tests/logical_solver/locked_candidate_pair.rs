@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, locked_candidate_set::LockedCandidateSet}}, types::{Area, CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_locked_candidates_pairs() {
+fn locked_candidate_pair_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -36,7 +36,7 @@ fn check_locked_candidates_pairs() {
 }
 
 #[test]
-fn check_locked_candidates_pairs_no_affected_cells() {
+fn locked_candidate_pair_skips_when_no_eliminations() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -56,7 +56,7 @@ fn check_locked_candidates_pairs_no_affected_cells() {
 }
 
 #[test]
-fn check_locked_candidates_pairs_on_primary_diagonal() {
+fn locked_candidate_pair_eliminates_on_primary_diagonal() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -99,7 +99,7 @@ fn check_locked_candidates_pairs_on_primary_diagonal() {
 }
 
 #[test]
-fn check_locked_candidates_pairs_on_secondary_diagonal() {
+fn locked_candidate_pair_eliminates_on_secondary_diagonal() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

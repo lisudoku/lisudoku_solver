@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, KropkiDot, SudokuConstraints}};
 
 #[test]
-fn check_kropki_fully_correct() {
+fn check_solved_accepts_all_kropki_dots() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -34,7 +34,7 @@ fn check_kropki_fully_correct() {
 }
 
 #[test]
-fn check_kropki_partially_correct() {
+fn check_partially_solved_accepts_kropki_dots_with_blank_cells() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -67,7 +67,7 @@ fn check_kropki_partially_correct() {
 }
 
 #[test]
-fn check_kropki_consecutive_incorrect() {
+fn check_solved_rejects_non_consecutive_pair_on_consecutive_dot() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -95,7 +95,7 @@ fn check_kropki_consecutive_incorrect() {
 }
 
 #[test]
-fn check_kropki_double_incorrect() {
+fn check_solved_rejects_non_double_pair_on_double_dot() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -123,7 +123,7 @@ fn check_kropki_double_incorrect() {
 }
 
 #[test]
-fn check_kropki_negative_condition_incorrect() {
+fn check_solved_rejects_unmarked_consecutive_pair_with_negative_kropki() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [
@@ -152,7 +152,7 @@ fn check_kropki_negative_condition_incorrect() {
 }
 
 #[test]
-fn check_kropki_negative_condition_correct() {
+fn check_solved_accepts_all_dots_with_negative_kropki() {
   let constraints = SudokuConstraints::new(4)
     .with_kropki_dots(
       [

@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition
 
 // https://logicmastersindia.com/live/?contest=SM202301
 #[test]
-fn check_extra_regions_9x9_1_solve() {
+fn solves_extra_regions_9x9_sm_2023_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

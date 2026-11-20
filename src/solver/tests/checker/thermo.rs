@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints, Thermo}};
 
 #[test]
-fn check_wrong_thermo() {
+fn check_solved_rejects_non_increasing_thermo() {
   let constraints = SudokuConstraints::new(4)
     .with_thermos(
       [

@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::Techniq
 
 // https://logicmastersindia.com/live/?contest=SM202403
 #[test]
-fn check_renban_9x9_1_solve() {
+fn solves_renban_9x9_sm_2024_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -89,7 +89,7 @@ fn check_renban_9x9_1_solve() {
 
 // https://logicmastersindia.com/live/main?contest=SM202403 IB puzzle 16
 #[test]
-fn check_renban_9x9_2_solve() {
+fn solves_renban_9x9_sm_2024_ib_puzzle_16() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -148,7 +148,7 @@ fn check_renban_9x9_2_solve() {
 
 // https://gp.worldpuzzle.org/sites/default/files/Puzzles/2024/2024_SudokuRound4.pdf
 #[test]
-fn check_renban_9x9_3_solve() {
+fn solves_renban_9x9_gp_2024_round_4_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

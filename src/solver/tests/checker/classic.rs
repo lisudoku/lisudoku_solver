@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, Grid, InvalidStateReason, InvalidStateType, SudokuConstraints}};
 
 #[test]
-fn check_wrong_row() {
+fn check_solved_rejects_row_value_conflict() {
   let constraints = SudokuConstraints::new(4);
   let grid = Grid(vec![
     vec![ 1, 2, 1, 2 ],
@@ -24,7 +24,7 @@ fn check_wrong_row() {
 }
 
 #[test]
-fn check_wrong_col() {
+fn check_solved_rejects_column_value_conflict() {
   let constraints = SudokuConstraints::new(4);
   let grid = Grid(vec![
     vec![ 1, 3, 2, 4 ],
@@ -47,7 +47,7 @@ fn check_wrong_col() {
 }
 
 #[test]
-fn check_wrong_region() {
+fn check_solved_rejects_region_value_conflict() {
   let constraints = SudokuConstraints::new(4);
   let grid = Grid(vec![
     vec![ 1, 2, 3, 4 ],
@@ -70,7 +70,7 @@ fn check_wrong_region() {
 }
 
 #[test]
-fn check_solved_grid() {
+fn check_solved_accepts_complete_valid_grid() {
   let constraints = SudokuConstraints::new(4);
   let grid = Grid(vec![
     vec![ 2, 1, 4, 3 ],
@@ -84,7 +84,7 @@ fn check_solved_grid() {
 }
 
 #[test]
-fn check_partially_solved_no_solution_grid() {
+fn check_partially_solved_rejects_region_where_value_has_no_cell() {
   let constraints = SudokuConstraints::new(9);
   let grid = Grid(vec![
     vec![ 0, 0, 0, 0, 0, 0, 0, 1, 2 ],

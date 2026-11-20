@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, nishio_forcing_chain::NishioForcingChain, thermo_candidate_update::ThermoCandidateUpdate}}, types::{Area, CellPosition, FixedNumber, InvalidStateType, Palindrome, SudokuConstraints, Thermo}};
 
 #[test]
-fn check_nishio_forcing_chain_valid() {
+fn nishio_forcing_chain_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -49,7 +49,7 @@ fn check_nishio_forcing_chain_valid() {
 }
 
 #[test]
-fn check_nishio_forcing_chain_contradiction() {
+fn nishio_forcing_chain_does_not_panic_on_contradiction() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

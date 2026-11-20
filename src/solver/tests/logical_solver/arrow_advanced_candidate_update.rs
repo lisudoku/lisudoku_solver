@@ -2,7 +2,7 @@ use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Techni
 
 // N4IghgThD2DuDOIBcBtUkawMIFMA2eiqoAxtHsgBwA0ImVAvtaecgOy31KVMsVIA2TnEYBdWiQCWEEnhy4CRNCDL8OdEUjYNRO2gDNJADxwATAHIBXALYAjHBCWgADtHiSALpOgA7ZH2QABmFYIKYQADcwPEscZABGXhBXdy9ffxVWJGCNUKRE2iiYuKQAFiSUz28%2FJADskOQAJnCi2OQAVgq3KvTazP4crgBmFui2wS7U6ozVIIay0eL2SZ6ausHNTsKxkp5mZO60tf653OQBRfGAThWjmaz1LgvtpaQtl0PpvtnueefInbnPQgADmEEkpgAypIAF4lG5AA
 #[test]
-fn check_arrow_advanced_candidates() {
+fn arrow_advanced_candidate_update_eliminates_circle_candidate() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -48,7 +48,7 @@ fn check_arrow_advanced_candidates() {
 
 // N4IghgThD2DuDOIBcBtUkawMIFMA2eiqoAxtHsgGwA0ImyAzAL7WnlW31IAsTAurRIBLCCTw5cBImhBkKSAOyc4yAEz8W6KHEmFkMucgAcy2I02z2SE3RU9%2BgkWIn49xS%2FKW2zSdXwcgAGZCAB44ACYAcgCuALYARjgQ0qAADtDwQgAuQtAAdshsnqbIAAwsIABuYHjROGoW6Zk5%2BYUeZSVIzLTVtfX2rCBN2bkFSEXIAIyd3VU1dcgArI0ZI63j7b4zFb0LSJQrzaNthl3bPfP9CodrYxM853N9xjctd5uLj7v9AJwBAOYQIThADKQgAXr8mEA%3D
 #[test]
-fn arrow_advanced_candidates_no_duplicates() {
+fn arrow_advanced_candidate_update_does_not_duplicate_eliminations() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

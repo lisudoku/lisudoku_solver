@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, arrow_candidate_update::ArrowCandidateUpdate, candidate_initialization::CandidateInitialization, arrow_common_peer_elimination::ArrowCommonPeerElimination}}, types::{Area, Arrow, CellPosition, FixedNumber, SolutionStep, SudokuConstraints}};
 
 #[test]
-fn check_arrow_common_peer_elimination() {
+fn arrow_common_peer_elimination_eliminates_candidates() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -48,7 +48,7 @@ fn check_arrow_common_peer_elimination() {
 
 // N4IghgThD2DuDOIBcBtUkawMIFMA2eiqoAxtHsgIwA0ImyADAL7WnlW31KUtsXec4yAExMAurRIBLCCTw5cBImhBl%2BwwbEbje4KHEWFkKtcgAcm5ABZdppAHZLSG61XskANic2JqmXIV8I2I3fgs6ISQAVh1fADMpAA8cABMAOQBXAFsAIxwIZVAAB2h4KQAXKWgAO2Q%2BcycY2gA3MDwMnHNdErLKmrrQkSdmFraOrt8AcwgpFIBlKQAvTqQATiYgA%3D%3D
 #[test]
-fn arrow_common_peer_elimination_no_duplicates() {
+fn arrow_common_peer_elimination_does_not_duplicate_eliminations() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [FixedNumber::new(0, 2, 8), FixedNumber::new(5, 8, 8)]

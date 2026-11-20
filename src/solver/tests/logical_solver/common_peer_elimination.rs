@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, common_peer_elimination::CommonPeerElimination}}, types::{Area, CellPosition, FixedNumber, SolutionStep, SudokuConstraints, Thermo}};
 
 #[test]
-fn check_anti_knight_common_peer_elimination_1() {
+fn common_peer_elimination_uses_antiknight_peers() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -35,7 +35,7 @@ fn check_anti_knight_common_peer_elimination_1() {
 }
 
 #[test]
-fn check_anti_knight_common_peer_elimination_2() {
+fn common_peer_elimination_uses_antiknight_peers_2() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -73,7 +73,7 @@ fn check_anti_knight_common_peer_elimination_2() {
 }
 
 #[test]
-fn check_common_peer_elimination_overlapping_thermos_1() {
+fn common_peer_elimination_uses_overlapping_thermo_peers() {
   let constraints = SudokuConstraints::new(6)
     .with_fixed_numbers(
       [FixedNumber::new(5, 0, 1)]

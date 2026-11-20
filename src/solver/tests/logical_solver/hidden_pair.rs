@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, hidden_set::HiddenSet}}, types::{CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_hidden_pairs_with_affected_cells() {
+fn hidden_pair_narrows_candidates_to_pair() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -31,7 +31,7 @@ fn check_hidden_pairs_with_affected_cells() {
 }
 
 #[test]
-fn check_hidden_pairs_no_affected_cells() {
+fn hidden_pair_skips_when_no_narrowing() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

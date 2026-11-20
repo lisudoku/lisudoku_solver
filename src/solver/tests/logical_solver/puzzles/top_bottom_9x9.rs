@@ -2,7 +2,7 @@ use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber,
 
 // German Sudoku Championship 2023 Qualification https://logic-masters.de/Wettbewerbe/CE/wettbewerb.php?id=216
 #[test]
-fn check_top_bottom_9x9_1() {
+fn solves_top_bottom_9x9_german_championship_2023_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [
@@ -36,7 +36,7 @@ fn check_top_bottom_9x9_1() {
 
 // WSC 2022 https://www.worldpuzzle.org/wpf-archive/2022/wsc-2022/
 #[test]
-fn check_top_bottom_9x9_2() {
+fn solves_top_bottom_9x9_wsc_2022_puzzle() {
   let constraints = SudokuConstraints::new(9)
     .with_fixed_numbers(
       [

@@ -1,7 +1,7 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, candidate_initialization::CandidateInitialization, top_bottom_candidate_update::TopBottomCandidateUpdate}}, types::{Area, CellPosition, FixedNumber, SudokuConstraints}};
 
 #[test]
-fn check_top_bottom_candidates_ascending_row1() {
+fn top_bottom_candidate_update_ascending_from_row_1() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [ FixedNumber::new(1, 3, 2) ]
@@ -25,7 +25,7 @@ fn check_top_bottom_candidates_ascending_row1() {
 }
 
 #[test]
-fn check_top_bottom_candidates_ascending_row4() {
+fn top_bottom_candidate_update_ascending_from_row_4() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [
@@ -51,7 +51,7 @@ fn check_top_bottom_candidates_ascending_row4() {
 }
 
 #[test]
-fn check_top_bottom_candidates_descending_row3() {
+fn top_bottom_candidate_update_descending_from_row_3() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [ FixedNumber::new(3, 3, 1) ]
@@ -75,7 +75,7 @@ fn check_top_bottom_candidates_descending_row3() {
 }
 
 #[test]
-fn check_top_bottom_candidates_descending_row1() {
+fn top_bottom_candidate_update_descending_from_row_1() {
   let constraints = SudokuConstraints::new(4)
     .with_fixed_numbers(
       [

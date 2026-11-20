@@ -1,7 +1,7 @@
 use crate::{solver::{SolveState, GridCheckResult}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, KillerCage, Region, SudokuConstraints}};
 
 #[test]
-fn check_killer_low_sum() {
+fn check_solved_rejects_cage_below_required_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
@@ -36,7 +36,7 @@ fn check_killer_low_sum() {
 }
 
 #[test]
-fn check_killer_high_sum() {
+fn check_solved_rejects_cage_above_required_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
@@ -72,7 +72,7 @@ fn check_killer_high_sum() {
 }
 
 #[test]
-fn check_killer_unique_digits() {
+fn check_solved_rejects_cage_with_duplicate_digits() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
@@ -108,7 +108,7 @@ fn check_killer_unique_digits() {
 }
 
 #[test]
-fn check_killer_correct() {
+fn check_solved_accepts_cage_with_exact_sum_and_no_duplicates() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
@@ -135,7 +135,7 @@ fn check_killer_correct() {
 }
 
 #[test]
-fn check_killer_partially_correct() {
+fn check_partially_solved_accepts_partial_cage_below_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
@@ -162,7 +162,7 @@ fn check_killer_partially_correct() {
 }
 
 #[test]
-fn check_killer_partially_correct_exact_sum() {
+fn check_partially_solved_accepts_partial_cage_reaching_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
@@ -189,7 +189,7 @@ fn check_killer_partially_correct_exact_sum() {
 }
 
 #[test]
-fn check_killer_partially_incorrect_high_sum() {
+fn check_partially_solved_rejects_partial_cage_exceeding_sum() {
   let constraints = SudokuConstraints::new(4)
     .with_killer_cages(
       [
