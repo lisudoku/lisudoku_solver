@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use tsify::Tsify;
 use std::fmt;
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SudokuConstraints {
   pub grid_size: usize,
@@ -126,6 +126,11 @@ impl SudokuConstraints {
 
   pub fn with_fixed_numbers_grid(mut self, fixed_numbers_grid: &Grid) -> Self {
     self.fixed_numbers = Some(fixed_numbers_grid.to_fixed_numbers());
+    self
+  }
+
+  pub fn with_fixed_numbers_grid_string(mut self, fixed_numbers_grid_string: &str) -> Self {
+    self.fixed_numbers = Some(Grid::from_string(fixed_numbers_grid_string).to_fixed_numbers());
     self
   }
 
@@ -341,7 +346,7 @@ pub(crate) struct CellDirection {
   pub(crate) col: isize,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, DerefMut)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, DerefMut, PartialEq)]
 pub struct Region(pub Vec<CellPosition>);
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Tsify, Deref, DerefMut)]
@@ -411,14 +416,14 @@ impl fmt::Debug for Grid {
   }
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, PartialEq)]
 pub struct KillerCage {
   #[serde(skip_serializing_if = "Option::is_none")]
   pub sum: Option<u32>,
   pub region: Region,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct KropkiDot {
   pub dot_type: KropkiDotType,
@@ -483,10 +488,10 @@ impl KropkiDot {
   }
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, PartialEq)]
 pub struct Thermo(pub Vec<CellPosition>);
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Arrow {
   pub circle_cells: Vec<CellPosition>,
@@ -502,8 +507,8 @@ impl Arrow {
   }
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, PartialEq)]
 pub struct Renban(pub Vec<CellPosition>);
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, PartialEq)]
 pub struct Palindrome(pub Vec<CellPosition>);
