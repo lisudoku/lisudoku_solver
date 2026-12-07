@@ -11,7 +11,7 @@ use rand::seq::{IndexedRandom, SliceRandom};
 use url::Url;
 
 fn main() {
-  let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1).collect_vec();
+  // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row == cell.col || cell.row + cell.col == 8).collect_vec();
 
@@ -34,7 +34,7 @@ fn main() {
   // generate_killer(&SudokuConstraints::new(4));
   // generate_extra_regions(&SudokuConstraints::new(9));
   // generate_extra_regions(&SudokuConstraints::new(6));
-  generate_anti_knight(&SudokuConstraints::new(9), cells);
+  // generate_anti_knight(&SudokuConstraints::new(9), cells);
   // generate_anti_king(&SudokuConstraints::new(9), cells);
   // generate_diagonal(&SudokuConstraints::new(9));
   // generate_top_bottom(&SudokuConstraints::new(9));
@@ -151,6 +151,7 @@ fn generate_classic_constraints_with_fixed_cells(existing_constraints: &SudokuCo
 }
 
 fn generate_classic_constraints(existing_constraints: &SudokuConstraints) -> SudokuConstraints {
+  println!("Generating random grid...");
   let mut grid = random_grid(existing_constraints);
   println!("{}\n", grid.to_string(Some("\n")));
 
@@ -1057,7 +1058,7 @@ fn generate_top_bottom(existing_constraints: &SudokuConstraints) {
   assert!(is_constraints_solvable(&constraints));
   assert!(!is_constraints_solvable(&constraints.clone().unset_top_bottom()));
 
-  // TODO: check that any of the grid steps (and not only?) uses antiknight constraint
+  // TODO: check that any of the grid steps (and not only?) uses top-bottom constraint
 
   println!("{}", constraints_to_url(&constraints));
 }
