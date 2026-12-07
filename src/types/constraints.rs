@@ -423,7 +423,7 @@ pub struct KillerCage {
   pub region: Region,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Tsify, PartialEq)]
+#[derive(Serialize, Deserialize, Debug, Clone, Tsify, PartialEq, Eq, Hash)]
 #[serde(rename_all = "camelCase")]
 pub struct KropkiDot {
   pub dot_type: KropkiDotType,
