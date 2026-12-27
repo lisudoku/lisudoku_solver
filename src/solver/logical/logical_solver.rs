@@ -38,7 +38,7 @@ impl LogicalSolver {
   }
 
   fn initialize_techniques_by_kind(techniques: impl Iterator<Item = Technique>) -> [Technique; TechniqueKind::COUNT] {
-    let mut technique_slots: [Option<Technique>; TechniqueKind::COUNT] = Default::default();
+    let mut technique_slots = [const { None }; TechniqueKind::COUNT];
     for technique in techniques {
       let kind_index = technique.kind() as usize;
       assert!(

@@ -6,8 +6,8 @@ use crate::solver::types::CandidateSet;
 use crate::types::{CellPosition, SolutionStep};
 use itertools::Itertools;
 
-// Within a house, X and Y are candidates in only 2 cells, so you can remove any other
-// candidate from those 2 cells.
+// If N digits in a house can only go in N cells between them,
+// remove all other candidates from those cells.
 
 #[derive(Clone, Debug)]
 pub(crate) struct HiddenSet {
@@ -15,7 +15,14 @@ pub(crate) struct HiddenSet {
 }
 
 impl TechniqueDefinition for HiddenSet {
-  fn kind(&self) -> TechniqueKind { if self.set_size == 2 { TechniqueKind::HiddenPair } else { TechniqueKind::HiddenTriple } }
+  fn kind(&self) -> TechniqueKind {
+    match self.set_size {
+      2 => TechniqueKind::HiddenPair,
+      3 => TechniqueKind::HiddenTriple,
+      4 => TechniqueKind::HiddenQuad,
+      _ => unreachable!("unsupported hidden set size"),
+    }
+  }
 
   fn phase(&self) -> TechniquePhase { TechniquePhase::CandidateElimination }
 
@@ -29,14 +36,15 @@ impl TechniqueDefinition for HiddenSet {
     for area in solver.state.puzzle.all_house_areas() {
       let value_cells: HashMap<u32, Vec<CellPosition>> = solver.state.compute_cells_by_value_in_area(&area, &solver.state.candidates).collect();
 
-      let area_values: Vec<u32> = solver.state.compute_area_candidates_union(&area).into_iter().sorted_unstable().collect();
-      let value_combinations = area_values.into_iter().combinations(self.set_size);
+      let value_combinations = solver.state.compute_area_candidates_union(&area).into_iter()
+        .filter(|value| value_cells[value].len() <= self.set_size)
+        .sorted_unstable()
+        .combinations(self.set_size);
 
       for values in value_combinations {
         let mut combined_cells: HashSet<CellPosition> = HashSet::new();
         for value in &values {
-          let cells: HashSet<CellPosition> = value_cells[value].iter().copied().collect();
-          combined_cells = combined_cells.union(&cells).cloned().collect();
+          combined_cells.extend(&value_cells[value]);
           if combined_cells.len() > self.set_size {
             break
           }

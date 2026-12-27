@@ -4,8 +4,8 @@ use crate::solver::types::CandidateSet;
 use crate::types::{Area, CellPosition, SolutionStep};
 use itertools::Itertools;
 
-// Within a house, 2/3 cells have the same set of 2/3 candidates, remove those from all
-// other cells in the house
+// If N cells in a region have only N distinct candidates between them,
+// remove those candidates from the other cells in the region.
 
 #[derive(Clone, Debug)]
 pub(crate) struct NakedSet {
@@ -13,7 +13,14 @@ pub(crate) struct NakedSet {
 }
 
 impl TechniqueDefinition for NakedSet {
-  fn kind(&self) -> TechniqueKind { if self.set_size == 2 { TechniqueKind::NakedPair } else { TechniqueKind::NakedTriple } }
+  fn kind(&self) -> TechniqueKind {
+    match self.set_size {
+      2 => TechniqueKind::NakedPair,
+      3 => TechniqueKind::NakedTriple,
+      4 => TechniqueKind::NakedQuad,
+      _ => unreachable!("unsupported naked set size"),
+    }
+  }
 
   fn phase(&self) -> TechniquePhase { TechniquePhase::CandidateElimination }
 
@@ -40,9 +47,10 @@ impl NakedSet {
 
   pub(crate) fn run_in_area(&self, area: Area, solver: &LogicalSolver) -> Vec<SolutionStep> {
     let area_cells = solver.state.area_empty_cells(&area);
-    // TODO: filter cells with CandidateSet size > self.set_size
-
-    let cell_combinations = area_cells.iter().sorted_unstable().combinations(self.set_size);
+    let cell_combinations = area_cells.iter()
+      .filter(|cell| solver.state.candidates[cell.row][cell.col].len() <= self.set_size)
+      .sorted_unstable()
+      .combinations(self.set_size);
 
     for cells in cell_combinations {
       let mut combined_candidates = CandidateSet::new();

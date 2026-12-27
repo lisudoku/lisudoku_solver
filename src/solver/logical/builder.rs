@@ -76,6 +76,8 @@ impl LogicalSolver {
       LockedCandidateSet::new(3).into(),
       NakedSet::new(3).into(),
       HiddenSet::new(3).into(),
+      NakedSet::new(4).into(),
+      HiddenSet::new(4).into(),
       XWing.into(),
       XYWing.into(),
       CommonPeerElimination.into(),
