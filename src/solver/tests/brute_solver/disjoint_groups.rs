@@ -61,3 +61,14 @@ fn disjoint_groups_9x9_has_a_unique_solution_with_logic() {
   assert_eq!(result.solution_count, 1);
   assert_eq!(result.solution, Some(solution));
 }
+
+#[test]
+fn disjoint_groups_reject_conflicting_givens() {
+  // A complete classic grid, but the two diagonally opposite boxes start with 1.
+  let constraints = SudokuConstraints::new(4)
+    .with_fixed_numbers_grid_string("1234 3421 4312 2143")
+    .with_disjoint_groups();
+
+  assert_eq!(BruteSolver::new(constraints.clone()).solve().solution_count, 0);
+  assert_eq!(BruteSolver::new(constraints).with_logic().solve().solution_count, 0);
+}
