@@ -34,22 +34,13 @@ impl CellCombinationLogic for SumCombinationsLogic<'_> {
   }
 
   fn is_value_valid_candidate_in_cell(&self, runner: &CellCombinationsRunner, value: u32, index: usize) -> bool {
-    // TODO: adapt to grid_size
-    // 9 + 8 + 7 + ... + (9 - x + 1) = x * (19 - x) / 2
-    let cells_left_count: u32 = runner.cells.len() as u32 - index as u32 - 1;
-    let max_sum_left = cells_left_count * (19 - cells_left_count) / 2;
-
-    if value > self.sum_left {
-      return false
-    }
-    if self.sum_left - value > max_sum_left {
-      return false
-    }
-
-    true
+    // Across multiple houses, non-peer cells can take the same value.
+    let Some(remaining) = self.sum_left.checked_sub(value) else { return false };
+    let cells_left = (runner.cells.len() - index - 1) as u32;
+    (cells_left..=cells_left * runner.solver.state.puzzle.grid_size as u32).contains(&remaining)
   }
 
-  fn should_check_all_cells_in_set(&self) -> bool { true }
+  fn should_check_value_conflict(&self) -> bool { true }
 
   fn advance_state(&mut self, _state: &mut State, value: u32, _index: usize) {
     self.sum_left -= value;
