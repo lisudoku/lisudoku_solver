@@ -2,7 +2,12 @@
 
 Used by https://lisudoku.xyz to solve sudoku variant puzzles.
 
-14 supported sudoku variants.
+15 supported sudoku variants.
+
+For Disjoint Groups, use `SudokuConstraints::new(9).with_disjoint_groups()`
+or `{"gridSize": 9, "disjointGroups": true}`. Cells in the same position
+in each standard box (for example, all top-left cells) must contain distinct
+digits. This works on 4×4, 6×6 and 9×9 grids and can be combined with extra regions.
 
 ## Contribute
 

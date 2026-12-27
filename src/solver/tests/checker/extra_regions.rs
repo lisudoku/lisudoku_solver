@@ -52,3 +52,31 @@ fn check_solved_accepts_valid_extra_region() {
   let solved = solve_state.check_solved();
   assert_eq!(solved, GridCheckResult::solved());
 }
+
+#[test]
+fn disjoint_groups_follow_explicit_extra_regions() {
+  let grid = Grid::from_string("
+    1234
+    3421
+    4312
+    2143
+  ");
+  let constraints = SudokuConstraints::new(4)
+    .with_extra_regions([Region(vec![
+      CellPosition::new(0, 0), CellPosition::new(0, 1),
+      CellPosition::new(1, 0), CellPosition::new(3, 2),
+    ])]);
+  let classic = SolveState::from_constraints_and_grid(constraints.clone(), grid.clone());
+  assert_eq!(classic.check_solved(), GridCheckResult::solved());
+
+  // The top-left cells of the first and last boxes both contain 1.
+  let state = SolveState::from_constraints_and_grid(constraints.with_disjoint_groups(), grid);
+  assert_eq!(
+    state.check_solved(),
+    GridCheckResult::unsolved(InvalidStateReason {
+      state_type: InvalidStateType::AreaValueConflict,
+      area: Area::Region(5),
+      values: vec![1],
+    })
+  );
+}

@@ -17,6 +17,10 @@ pub struct SudokuConstraints {
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub extra_regions: Option<Vec<Region>>,
+  /// Cells at the same relative position in each standard box must contain distinct digits.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub disjoint_groups: Option<bool>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub killer_cages: Option<Vec<KillerCage>>,
@@ -68,6 +72,7 @@ impl SudokuConstraints {
       fixed_numbers: None,
       regions: None,
       extra_regions: None,
+      disjoint_groups: None,
       killer_cages: None,
       thermos: None,
       arrows: None,
@@ -141,6 +146,16 @@ impl SudokuConstraints {
 
   pub fn with_extra_regions(mut self, extra_regions: impl IntoIterator<Item = Region>) -> Self {
     self.extra_regions = Some(extra_regions.into_iter().collect());
+    self
+  }
+
+  pub fn with_disjoint_groups(mut self) -> Self {
+    self.disjoint_groups = Some(true);
+    self
+  }
+
+  pub fn unset_disjoint_groups(mut self) -> Self {
+    self.disjoint_groups = None;
     self
   }
 
