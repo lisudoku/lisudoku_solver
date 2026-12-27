@@ -80,7 +80,21 @@ pub(crate) struct RegionsConstraintBuilder;
 
 impl ConstraintBuilder for RegionsConstraintBuilder {
   fn from_input(&self, constraints: &SudokuConstraints) -> Option<Constraint> {
-    let regions: Vec<Region> = constraints.regions.clone().unwrap_or(SudokuConstraints::default_regions(constraints.grid_size)).into_iter().chain(constraints.extra_regions.clone().unwrap_or_default()).collect();
+    let mut regions = constraints.regions.clone()
+      .unwrap_or_else(|| SudokuConstraints::default_regions(constraints.grid_size));
+    regions.extend_from_slice(constraints.extra_regions.as_deref().unwrap_or_default());
+
+    if constraints.disjoint_groups.unwrap_or_default() {
+      let (height, width) = SudokuConstraints::compute_region_sizes(constraints.grid_size);
+      let mut groups = vec![Region(vec![]); constraints.grid_size];
+      for cell in CellPosition::all_cells_in_grid_size(constraints.grid_size) {
+        // Index by the cell's row and column within its box.
+        let index = (cell.row % height) * width + cell.col % width;
+        groups[index].push(cell);
+      }
+      regions.extend(groups);
+    }
+
     let row_regions: Vec<Region> = (0..constraints.grid_size).map(|row|
       Region((0..constraints.grid_size).map(|col| CellPosition::new(row, col)).collect())
     ).collect();

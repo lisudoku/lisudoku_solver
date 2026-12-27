@@ -3,6 +3,7 @@ mod anti_knight;
 mod anti_king;
 mod thermo;
 mod extra_regions;
+mod disjoint_groups;
 mod arrow;
 mod top_bottom;
 mod palindrome;

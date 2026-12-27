@@ -94,7 +94,10 @@ impl BruteSolver {
   }
 
   pub fn solve(&mut self) -> SudokuBruteSolveResult {
-    self.recursive_check(1);
+    // Givens bypass set_value, so check for conflicts before searching.
+    if self.state.check_partially_solved().solved {
+      self.recursive_check(1);
+    }
 
     SudokuBruteSolveResult {
       solution_count: self.solution_count,
