@@ -128,8 +128,9 @@ impl LogicalSolver {
       }
     }
 
-    // Check whether final state is valid (only when steps other than CandidateInitialization)
-    if !self.performance_mode ||
+    // Even in performance mode, validate a complete grid reached in zero or one step.
+    let has_empty_cells = self.state.any_empty_cells();
+    if !self.performance_mode || !has_empty_cells ||
        solution_steps.len() > 1 ||
        (solution_steps.len() == 1 && solution_steps.first().unwrap().technique_kind == TechniqueKind::CandidateInitialization)
     {
@@ -142,7 +143,7 @@ impl LogicalSolver {
       }
     }
 
-    if self.state.any_empty_cells() {
+    if has_empty_cells {
       solution_type = SolutionType::Partial;
     }
 

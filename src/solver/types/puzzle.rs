@@ -1,4 +1,5 @@
 use crate::{solver::{constraints::{CandidateMode, Constraint, ConstraintDefinition, ConstraintDefinitionExt, PeerMode, arrow::ArrowConstraint, context::ConstraintCellPeersContext, killer::KillerConstraint, kind::ConstraintKind, kropki::KropkiConstraint, palindrome::PalindromeConstraint, regions::RegionsConstraint, renban::RenbanConstraint, thermo::ThermoConstraint, top_bottom::TopBottomConstraint}, types::area_id_mapper::AreaIdMapper}, types::{Area, CellPosition, ConstraintError, SudokuConstraints}};
+use crate::solver::constraints::no_three_in_a_row::NoThreeInARowConstraint;
 use std::{cell::{OnceCell, RefCell}, collections::{HashMap, HashSet}};
 use itertools::Itertools;
 use strum::{EnumCount, IntoEnumIterator};
@@ -297,6 +298,11 @@ impl Puzzle {
 
   pub(crate) fn arrow(&self) -> Option<&ArrowConstraint> {
     let Some(Constraint::Arrow(constraint)) = self.constraint(ConstraintKind::Arrow) else { return None };
+    Some(constraint)
+  }
+
+  pub(crate) fn no_three_in_a_row(&self) -> Option<&NoThreeInARowConstraint> {
+    let Some(Constraint::NoThreeInARow(constraint)) = self.constraint(ConstraintKind::NoThreeInARow) else { return None };
     Some(constraint)
   }
 

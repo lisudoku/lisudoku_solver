@@ -2,7 +2,11 @@
 
 Used by https://lisudoku.xyz to solve sudoku variant puzzles.
 
-14 supported sudoku variants.
+15 supported sudoku variants.
+
+For No Three In a Row, use `SudokuConstraints::new(9).with_no_three_in_a_row()`
+in Rust or set `noThreeInARow: true` in the input object. Every three consecutive
+cells in a row or column must contain both an odd digit and an even digit.
 
 ## Contribute
 

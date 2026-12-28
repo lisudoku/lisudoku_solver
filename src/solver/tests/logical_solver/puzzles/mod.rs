@@ -21,6 +21,7 @@ mod extra_regions_6x6;
 mod extra_regions_9x9;
 mod odd_even_6x6;
 mod odd_even_9x9;
+mod no_three_in_a_row_9x9;
 mod top_bottom_4x4;
 mod top_bottom_9x9;
 mod arrow_4x4;

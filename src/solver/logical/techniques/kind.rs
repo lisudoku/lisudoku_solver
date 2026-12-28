@@ -40,6 +40,8 @@ pub enum TechniqueKind {
   EmptyRectangle,
   AdhocNakedSet,
   NishioForcingChain,
+  // Keep the existing discriminants stable.
+  NoThreeInARowCandidateUpdate,
 }
 
 impl fmt::Display for TechniqueKind {

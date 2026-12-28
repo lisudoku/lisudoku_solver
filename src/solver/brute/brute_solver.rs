@@ -40,6 +40,9 @@ impl BruteSolver {
     if state.puzzle.top_bottom().is_some() {
       extra_technique_kinds.push(TechniqueKind::TopBottomCandidateUpdate);
     }
+    if state.puzzle.no_three_in_a_row().is_some() {
+      extra_technique_kinds.push(TechniqueKind::NoThreeInARowCandidateUpdate);
+    }
     if state.puzzle.palindrome().is_some() {
       extra_technique_kinds.push(TechniqueKind::PalindromeValue);
       extra_technique_kinds.push(TechniqueKind::PalindromeCandidateUpdate);
@@ -114,15 +117,10 @@ impl BruteSolver {
     let mut best_candidates = CandidateSet::new();
 
     if !self.state.any_empty_cells() {
-      if !self.settings.use_logic {
-        // This is needed for constraints that do not have restrict_cell_special_candidates()
-        // and only enforce all restrictions through techniques
-        let check = self.state.check_all_grid_special_validity();
-        if !check.solved {
-          return
-        }
+      // A full grid bypasses the logical solver, even with logic enabled.
+      if self.state.check_all_grid_special_validity().solved {
+        self.record_solution();
       }
-      self.record_solution();
       return
     }
 

@@ -8,6 +8,7 @@ mod killer;
 mod kropki;
 mod extra_regions;
 mod odd_even;
+mod no_three_in_a_row;
 mod top_bottom;
 mod renban;
 mod palindrome;
