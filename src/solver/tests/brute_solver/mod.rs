@@ -9,6 +9,7 @@ mod palindrome;
 mod kropki;
 mod diagonal;
 mod odd_even;
+mod no_three_in_a_row;
 mod killer;
 mod renban;
 mod mixed;

@@ -21,6 +21,7 @@ mod kropki_pair_candidate_update;
 mod kropki_chain_candidate_update;
 mod turbot_fish;
 mod top_bottom_candidate_update;
+mod no_three_in_a_row_candidate_update;
 mod empty_rectangle;
 mod arrow_candidate_update;
 mod arrow_advanced_candidate_update;

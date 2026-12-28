@@ -50,6 +50,10 @@ pub struct SudokuConstraints {
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub even_cells: Option<Vec<CellPosition>>,
+  /// Every horizontal or vertical run of three cells must contain both parities.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub no_three_in_a_row: Option<bool>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub top_bottom: Option<bool>,
@@ -79,6 +83,7 @@ impl SudokuConstraints {
       kropki_negative: None,
       odd_cells: None,
       even_cells: None,
+      no_three_in_a_row: None,
       top_bottom: None,
       renbans: None,
       palindromes: None,
@@ -171,6 +176,16 @@ impl SudokuConstraints {
 
   pub fn with_even_cells(mut self, even_cells: impl IntoIterator<Item = CellPosition>) -> Self {
     self.even_cells = Some(even_cells.into_iter().collect());
+    self
+  }
+
+  pub fn with_no_three_in_a_row(mut self) -> Self {
+    self.no_three_in_a_row = Some(true);
+    self
+  }
+
+  pub fn unset_no_three_in_a_row(mut self) -> Self {
+    self.no_three_in_a_row = None;
     self
   }
 
