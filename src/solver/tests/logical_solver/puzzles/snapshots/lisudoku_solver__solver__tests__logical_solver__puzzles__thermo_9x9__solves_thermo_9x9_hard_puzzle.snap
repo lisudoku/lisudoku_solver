@@ -1,7 +1,6 @@
 ---
 source: src/solver/tests/logical_solver/puzzles/thermo_9x9.rs
 expression: result.steps
-snapshot_kind: text
 ---
 - techniqueKind: CandidateInitialization
   cells: []
@@ -1749,6 +1748,66 @@ snapshot_kind: text
   grid: ~
   candidates: ~
   invalidStateReason: ~
+- techniqueKind: WWing
+  cells:
+    - row: 4
+      col: 5
+    - row: 0
+      col: 5
+    - row: 1
+      col: 3
+    - row: 1
+      col: 7
+  values:
+    - 8
+  areas:
+    - type: Region
+      value: 1
+  affectedCells:
+    - row: 4
+      col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: ThermoCandidateUpdate
+  cells: []
+  values:
+    - 5
+  areas:
+    - type: Thermo
+      value: 6
+  affectedCells:
+    - row: 7
+      col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: ThermoCandidateUpdate
+  cells: []
+  values:
+    - 6
+  areas:
+    - type: Thermo
+      value: 6
+  affectedCells:
+    - row: 6
+      col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: ThermoCandidateUpdate
+  cells: []
+  values:
+    - 7
+  areas:
+    - type: Thermo
+      value: 6
+  affectedCells:
+    - row: 5
+      col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
 - techniqueKind: NishioForcingChain
   cells: []
   values:
@@ -2566,6 +2625,32 @@ snapshot_kind: text
   grid: ~
   candidates: ~
   invalidStateReason: ~
+- techniqueKind: ThermoCandidateUpdate
+  cells: []
+  values:
+    - 4
+  areas:
+    - type: Thermo
+      value: 6
+  affectedCells:
+    - row: 7
+      col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: ThermoCandidateUpdate
+  cells: []
+  values:
+    - 5
+  areas:
+    - type: Thermo
+      value: 6
+  affectedCells:
+    - row: 6
+      col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
 - techniqueKind: NakedSingle
   cells:
     - row: 1
@@ -2599,56 +2684,6 @@ snapshot_kind: text
       col: 2
     - row: 6
       col: 6
-    - row: 6
-      col: 7
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: HiddenSingle
-  cells:
-    - row: 5
-      col: 5
-  values:
-    - 7
-  areas:
-    - type: Region
-      value: 4
-  affectedCells:
-    - row: 5
-      col: 2
-    - row: 5
-      col: 7
-    - row: 6
-      col: 5
-    - row: 7
-      col: 5
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: ThermoCandidateUpdate
-  cells: []
-  values:
-    - 4
-    - 5
-  areas:
-    - type: Thermo
-      value: 6
-  affectedCells:
-    - row: 7
-      col: 7
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: ThermoCandidateUpdate
-  cells: []
-  values:
-    - 6
-  areas:
-    - type: Thermo
-      value: 6
-  affectedCells:
-    - row: 6
-      col: 7
   grid: ~
   candidates: ~
   invalidStateReason: ~
@@ -2668,6 +2703,25 @@ snapshot_kind: text
       col: 5
     - row: 0
       col: 7
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 5
+      col: 5
+  values:
+    - 7
+  areas:
+    - type: Region
+      value: 4
+  affectedCells:
+    - row: 5
+      col: 2
+    - row: 6
+      col: 5
+    - row: 7
+      col: 5
   grid: ~
   candidates: ~
   invalidStateReason: ~
@@ -2753,19 +2807,6 @@ snapshot_kind: text
       col: 7
     - row: 3
       col: 8
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: ThermoCandidateUpdate
-  cells: []
-  values:
-    - 8
-  areas:
-    - type: Thermo
-      value: 6
-  affectedCells:
-    - row: 4
-      col: 7
   grid: ~
   candidates: ~
   invalidStateReason: ~

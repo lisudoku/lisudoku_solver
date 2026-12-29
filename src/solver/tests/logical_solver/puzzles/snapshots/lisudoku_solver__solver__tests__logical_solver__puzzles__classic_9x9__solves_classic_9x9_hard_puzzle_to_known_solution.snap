@@ -1,7 +1,6 @@
 ---
 source: src/solver/tests/logical_solver/puzzles/classic_9x9.rs
 expression: result.steps
-snapshot_kind: text
 ---
 - techniqueKind: NakedSingle
   cells:
@@ -499,6 +498,27 @@ snapshot_kind: text
       col: 6
     - row: 8
       col: 6
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: WWing
+  cells:
+    - row: 2
+      col: 5
+    - row: 1
+      col: 4
+    - row: 3
+      col: 4
+    - row: 4
+      col: 3
+  values:
+    - 3
+  areas:
+    - type: Column
+      value: 4
+  affectedCells:
+    - row: 4
+      col: 5
   grid: ~
   candidates: ~
   invalidStateReason: ~

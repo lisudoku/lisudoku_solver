@@ -86,6 +86,7 @@ impl LogicalSolver {
       AdhocNakedSet.into(),
       TurbotFish.into(),
       EmptyRectangle.into(),
+      super::techniques::w_wing::WWing.into(),
       NishioForcingChain.into(),
     ].into_iter()
   }

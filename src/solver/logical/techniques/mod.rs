@@ -9,6 +9,7 @@ pub(crate) mod thermo_candidate_update;
 pub(crate) mod hidden_set;
 pub(crate) mod x_wing;
 pub(crate) mod xy_wing;
+pub(crate) mod w_wing;
 pub(crate) mod common_peer_elimination;
 pub(crate) mod sum_candidates;
 pub(crate) mod killer_candidate_update;
@@ -224,6 +225,7 @@ pub(crate) enum Technique {
   ArrowCommonPeerElimination(ArrowCommonPeerElimination),
   XWing(XWing),
   XYWing(XYWing),
+  WWing(w_wing::WWing),
   TurbotFish(TurbotFish),
   EmptyRectangle(EmptyRectangle),
   AdhocNakedSet(AdhocNakedSet),
