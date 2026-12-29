@@ -255,8 +255,21 @@ impl KropkiChainCombinationsLogic<'_> {
     }
   }
 
-  fn cache_key(&self) -> CellsCacheKey {
-    self.solver.state.cells_to_cache_key(&self.cells())
+  fn cache_key(&self) -> KropkiCacheKey {
+    // is_value_valid_candidate_in_cell also reads filled neighbours outside
+    // the chain. The brute solver reuses this cache across different guesses.
+    let state = &self.solver.state;
+    let mut neighbours = Vec::new();
+    if let Some(constraint) = state.puzzle.kropki() {
+      for cell in self.cells {
+        for dot in constraint.dots_at(cell) {
+          let other = dot.other_cell(cell);
+          let value = state.value_at(&other);
+          if value != 0 && !self.cells.contains(&other) { neighbours.push((other, value)); }
+        }
+      }
+    }
+    (state.cells_to_cache_key(self.cells), neighbours)
   }
 }
 
@@ -270,16 +283,7 @@ impl CellCombinationLogic for KropkiChainCombinationsLogic<'_> {
 
     let Some(constraint) = runner.solver.state.puzzle.kropki() else { return false };
 
-    let kropki_areas = constraint.cell_region_areas(&cell, PeerMode::Full, CandidateMode::Full);
-
-    let dots: Vec<&KropkiDot> = kropki_areas.into_iter().map(|kroki_dot_area| {
-      let Area::KropkiDot(kropki_dot_index) = kroki_dot_area else { panic!() };
-
-      let kropki_dot = &constraint.kropki_dots[kropki_dot_index];
-      kropki_dot
-    }).collect();
-
-    for kropki_dot in dots {
+    for kropki_dot in constraint.dots_at(cell) {
       let other_cell = kropki_dot.other_cell(cell);
 
       let other_value = runner.state.temp_grid[other_cell.row][other_cell.col];
@@ -301,7 +305,8 @@ impl CellCombinationLogic for KropkiChainCombinationsLogic<'_> {
   }
 }
 
-type KropkiChainCombinationLogicCache = HashMap<CellsCacheKey, CellCombinationsRunnerResult>;
+type KropkiCacheKey = (CellsCacheKey, Vec<(CellPosition, u32)>);
+type KropkiChainCombinationLogicCache = HashMap<KropkiCacheKey, CellCombinationsRunnerResult>;
 
 // TODO: think about whether this factory approach is worth it or just put the cache in the solver
 pub(crate) struct KropkiChainCombinationLogicFactory {

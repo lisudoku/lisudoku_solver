@@ -154,6 +154,18 @@ impl SolveState {
       constraint.restrict_cell_special_candidates(&cell, &self.grid, &mut cell_candidates);
     }
 
+    // During search, reject incompatible guesses as soon as one end of
+    // a dot is known. In a human solve, keep the explicit dot deductions.
+    if self.performance_mode {
+      if let Some(kropki) = self.puzzle.kropki() {
+        for dot in kropki.dots_at(cell) {
+          let other = self.value_at(&dot.other_cell(cell));
+          if other != 0 {
+            cell_candidates.retain(|&value| dot.check_values(value, other));
+          }
+        }
+      }
+    }
     cell_candidates
   }
 

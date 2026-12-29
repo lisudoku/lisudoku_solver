@@ -22,6 +22,7 @@ mod kropki_chain_candidate_update;
 mod turbot_fish;
 mod top_bottom_candidate_update;
 mod empty_rectangle;
+mod kropki_house;
 mod arrow_candidate_update;
 mod arrow_advanced_candidate_update;
 mod arrow_common_peer_elimination;

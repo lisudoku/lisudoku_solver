@@ -87,6 +87,7 @@ impl LogicalSolver {
       TurbotFish.into(),
       EmptyRectangle.into(),
       NishioForcingChain.into(),
+      super::techniques::kropki_house::KropkiHouse.into(),
     ].into_iter()
   }
 }

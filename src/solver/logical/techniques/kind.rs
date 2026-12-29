@@ -38,6 +38,7 @@ pub enum TechniqueKind {
   XYWing,
   TurbotFish,
   EmptyRectangle,
+  KropkiHouse,
   AdhocNakedSet,
   NishioForcingChain,
 }

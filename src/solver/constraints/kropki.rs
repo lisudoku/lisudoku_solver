@@ -8,6 +8,12 @@ pub(crate) struct KropkiConstraint {
   kropki_dots_by_cell: Vec<Vec<Vec<usize>>>,
 }
 
+impl KropkiConstraint {
+  pub(crate) fn dots_at(&self, cell: &CellPosition) -> impl Iterator<Item = &KropkiDot> {
+    self.kropki_dots_by_cell[cell.row][cell.col].iter().map(|&i| &self.kropki_dots[i])
+  }
+}
+
 impl ConstraintDefinition for KropkiConstraint {
   fn check_grid_special_validity(&self, grid: &Grid, _candidates: &CandidateGrid) -> GridCheckResult {
     for kropki_dot_index in 0..self.kropki_dots.len() {

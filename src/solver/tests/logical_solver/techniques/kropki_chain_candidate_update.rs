@@ -152,3 +152,21 @@ fn kropki_chain_candidate_update_eliminates_candidates_in_row_consecutive_chain_
   solver.apply_step(&step);
   assert_eq!(solver.state.candidates[0][2].len(), 2);
 }
+#[test]
+fn kropki_cache_tracks_fixed_neighbours_outside_the_chain() {
+  let a = CellPosition::new(0, 0);
+  let b = CellPosition::new(0, 1);
+  let c = CellPosition::new(1, 1);
+  let mut solver = LogicalSolver::new(SudokuConstraints::new(6).with_kropki_dots([
+    KropkiDot::consecutive(a, b), KropkiDot::consecutive(b, c),
+  ]));
+  solver.apply_step(&CandidateInitialization.run(&solver)[0]);
+  assert!(solver.state.set_value(&c, 1));
+  let first = KropkiChainCandidateUpdate::find_kropki_ccs_combinations(&solver, &[a, b]);
+  assert!(!first.is_empty() && first.iter().all(|digits| digits[1] == 2));
+
+  solver.state.clear_value(&c);
+  assert!(solver.state.set_value(&c, 6));
+  let second = KropkiChainCandidateUpdate::find_kropki_ccs_combinations(&solver, &[a, b]);
+  assert!(!second.is_empty() && second.iter().all(|digits| digits[1] == 5));
+}

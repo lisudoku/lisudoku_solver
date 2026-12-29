@@ -19,6 +19,7 @@ pub(crate) mod kropki_common_peer_elimination;
 pub(crate) mod turbot_fish;
 pub(crate) mod top_bottom_candidate_update;
 pub(crate) mod empty_rectangle;
+pub(crate) mod kropki_house;
 pub(crate) mod combinations;
 pub(crate) mod arrow_candidate_update;
 pub(crate) mod advanced_candidates;
@@ -226,6 +227,7 @@ pub(crate) enum Technique {
   XYWing(XYWing),
   TurbotFish(TurbotFish),
   EmptyRectangle(EmptyRectangle),
+  KropkiHouse(kropki_house::KropkiHouse),
   AdhocNakedSet(AdhocNakedSet),
   NishioForcingChain(NishioForcingChain),
 }
