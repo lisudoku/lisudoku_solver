@@ -1,4 +1,5 @@
 use crate::solver::constraints::{ConstraintBuilder, anti_king::ANTI_KING_CONSTRAINT_BUILDER, anti_knight::ANTI_KNIGHT_CONSTRAINT_BUILDER, arrow::ARROW_CONSTRAINT_BUILDER, diagonals::{PRIMARY_DIAGONAL_CONSTRAINT_BUILDER, SECONDARY_DIAGONAL_CONSTRAINT_BUILDER}, fixed_numbers::FIXED_NUMBERS_CONSTRAINT_BUILDER, killer::KILLER_CONSTRAINT_BUILDER, kropki::KROPKI_CONSTRAINT_BUILDER, odd_even::{EVEN_CONSTRAINT_BUILDER, ODD_CONSTRAINT_BUILDER}, palindrome::PALINDROME_CONSTRAINT_BUILDER, regions::REGIONS_CONSTRAINT_BUILDER, renban::RENBAN_CONSTRAINT_BUILDER, thermo::THERMO_CONSTRAINT_BUILDER, top_bottom::TOP_BOTTOM_CONSTRAINT_BUILDER};
+use super::odd_even_count::ODD_EVEN_COUNT_CONSTRAINT_BUILDER;
 use strum::{EnumCount, EnumIter};
 
 #[repr(usize)]
@@ -16,6 +17,7 @@ pub(crate) enum ConstraintKind {
   Kropki,
   Odd,
   Even,
+  OddEvenCount,
   TopBottom,
   Renban,
   Palindrome,
@@ -36,6 +38,7 @@ impl ConstraintKind {
         ConstraintKind::Kropki => &KROPKI_CONSTRAINT_BUILDER,
         ConstraintKind::Odd => &ODD_CONSTRAINT_BUILDER,
         ConstraintKind::Even => &EVEN_CONSTRAINT_BUILDER,
+        ConstraintKind::OddEvenCount => &ODD_EVEN_COUNT_CONSTRAINT_BUILDER,
         ConstraintKind::TopBottom => &TOP_BOTTOM_CONSTRAINT_BUILDER,
         ConstraintKind::Renban => &RENBAN_CONSTRAINT_BUILDER,
         ConstraintKind::Palindrome => &PALINDROME_CONSTRAINT_BUILDER,

@@ -50,6 +50,10 @@ pub struct SudokuConstraints {
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub even_cells: Option<Vec<CellPosition>>,
+  /// Each circled digit counts its neighbours of the same parity, including diagonals.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub odd_even_count_cells: Option<Vec<CellPosition>>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub top_bottom: Option<bool>,
@@ -79,6 +83,7 @@ impl SudokuConstraints {
       kropki_negative: None,
       odd_cells: None,
       even_cells: None,
+      odd_even_count_cells: None,
       top_bottom: None,
       renbans: None,
       palindromes: None,
@@ -171,6 +176,11 @@ impl SudokuConstraints {
 
   pub fn with_even_cells(mut self, even_cells: impl IntoIterator<Item = CellPosition>) -> Self {
     self.even_cells = Some(even_cells.into_iter().collect());
+    self
+  }
+
+  pub fn with_odd_even_count_cells(mut self, cells: impl IntoIterator<Item = CellPosition>) -> Self {
+    self.odd_even_count_cells = Some(cells.into_iter().collect());
     self
   }
 

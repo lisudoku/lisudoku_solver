@@ -1,4 +1,5 @@
 use crate::{solver::{constraints::{CandidateMode, Constraint, ConstraintDefinition, ConstraintDefinitionExt, PeerMode, arrow::ArrowConstraint, context::ConstraintCellPeersContext, killer::KillerConstraint, kind::ConstraintKind, kropki::KropkiConstraint, palindrome::PalindromeConstraint, regions::RegionsConstraint, renban::RenbanConstraint, thermo::ThermoConstraint, top_bottom::TopBottomConstraint}, types::area_id_mapper::AreaIdMapper}, types::{Area, CellPosition, ConstraintError, SudokuConstraints}};
+use crate::solver::constraints::odd_even_count::OddEvenCountConstraint;
 use std::{cell::{OnceCell, RefCell}, collections::{HashMap, HashSet}};
 use itertools::Itertools;
 use strum::{EnumCount, IntoEnumIterator};
@@ -31,6 +32,15 @@ impl TryFrom<SudokuConstraints> for Puzzle {
         return Err(ConstraintError::InvalidValue {
           field: "fixed_numbers",
           message: "Given digits must be between 1 and grid_size",
+        })
+      }
+    }
+
+    for cell in input.odd_even_count_cells.iter().flatten() {
+      if cell.row >= input.grid_size || cell.col >= input.grid_size {
+        return Err(ConstraintError::InvalidValue {
+          field: "odd_even_count_cells",
+          message: "Counting circles must be inside the grid",
         })
       }
     }
@@ -297,6 +307,11 @@ impl Puzzle {
 
   pub(crate) fn arrow(&self) -> Option<&ArrowConstraint> {
     let Some(Constraint::Arrow(constraint)) = self.constraint(ConstraintKind::Arrow) else { return None };
+    Some(constraint)
+  }
+
+  pub(crate) fn odd_even_count(&self) -> Option<&OddEvenCountConstraint> {
+    let Some(Constraint::OddEvenCount(constraint)) = self.constraint(ConstraintKind::OddEvenCount) else { return None };
     Some(constraint)
   }
 

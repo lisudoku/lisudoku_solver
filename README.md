@@ -2,7 +2,18 @@
 
 Used by https://lisudoku.xyz to solve sudoku variant puzzles.
 
-14 supported sudoku variants.
+15 supported sudoku variants.
+
+### Odd Even Count
+
+A circled digit counts neighbours of the same parity, including diagonals.
+For example, a circled 3 needs exactly three odd neighbours. A corner has
+three neighbours, an edge has five and an interior cell has eight.
+
+Pass zero-based circle positions in `oddEvenCountCells` (for example,
+`[{"row":0,"col":0}]`) or use `with_odd_even_count_cells` in Rust.
+The logical solver can use `OddEvenCountCandidateUpdate` after candidate
+initialization.
 
 ## Contribute
 

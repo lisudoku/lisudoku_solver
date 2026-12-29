@@ -24,6 +24,7 @@ pub enum TechniqueKind {
   KropkiChainCandidateUpdate,
   KropkiAdvancedCandidateUpdate,
   TopBottomCandidateUpdate,
+  OddEvenCountCandidateUpdate,
   LockedCandidatePair,
   NakedPair,
   HiddenPair,

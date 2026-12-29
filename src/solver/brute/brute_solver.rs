@@ -37,6 +37,9 @@ impl BruteSolver {
     if state.puzzle.renban().is_some() {
       extra_technique_kinds.push(TechniqueKind::RenbanCandidateUpdate);
     }
+    if state.puzzle.odd_even_count().is_some() {
+      extra_technique_kinds.push(TechniqueKind::OddEvenCountCandidateUpdate);
+    }
     if state.puzzle.top_bottom().is_some() {
       extra_technique_kinds.push(TechniqueKind::TopBottomCandidateUpdate);
     }
@@ -103,6 +106,10 @@ impl BruteSolver {
   }
 
   fn record_solution(&mut self) {
+    // A supplied full grid or a last guess can bypass the logical solver entirely.
+    if !self.state.check_all_grid_special_validity().solved {
+      return
+    }
     if self.solution.is_none() {
       self.solution = Some(self.state.grid().clone());
     }
@@ -114,14 +121,6 @@ impl BruteSolver {
     let mut best_candidates = CandidateSet::new();
 
     if !self.state.any_empty_cells() {
-      if !self.settings.use_logic {
-        // This is needed for constraints that do not have restrict_cell_special_candidates()
-        // and only enforce all restrictions through techniques
-        let check = self.state.check_all_grid_special_validity();
-        if !check.solved {
-          return
-        }
-      }
       self.record_solution();
       return
     }

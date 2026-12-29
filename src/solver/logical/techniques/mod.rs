@@ -18,6 +18,7 @@ pub(crate) mod kropki_advanced_candidate_update;
 pub(crate) mod kropki_common_peer_elimination;
 pub(crate) mod turbot_fish;
 pub(crate) mod top_bottom_candidate_update;
+pub(crate) mod odd_even_count_candidate_update;
 pub(crate) mod empty_rectangle;
 pub(crate) mod combinations;
 pub(crate) mod arrow_candidate_update;
@@ -32,6 +33,7 @@ pub(crate) mod palindrome_candidate_update;
 pub(crate) mod adhoc_naked_set;
 
 use crate::{solver::{GridCheckResult, SolveState, logical::{logical_solver::LogicalSolver, techniques::{adhoc_naked_set::AdhocNakedSet, arrow_advanced_candidate_update::ArrowAdvancedCandidateUpdate, arrow_candidate_update::ArrowCandidateUpdate, arrow_common_peer_elimination::ArrowCommonPeerElimination, candidate_initialization::CandidateInitialization, common_peer_elimination::CommonPeerElimination, empty_rectangle::EmptyRectangle, hidden_set::HiddenSet, hidden_single::HiddenSingle, killer_candidate_update::KillerCandidateUpdate, killer45::Killer45, kropki_advanced_candidate_update::KropkiAdvancedCandidateUpdate, kropki_chain_candidate_update::KropkiChainCandidateUpdate, kropki_common_peer_elimination::KropkiCommonPeerElimination, locked_candidate_set::LockedCandidateSet, naked_set::NakedSet, naked_single::NakedSingle, nishio_forcing_chain::NishioForcingChain, palindrome_candidate_update::PalindromeCandidateUpdate, palindrome_value::PalindromeValue, renban_candidate_update::RenbanCandidateUpdate, thermo_candidate_update::ThermoCandidateUpdate, thermo_naked_single::ThermoNakedSingle, top_bottom_candidate_update::TopBottomCandidateUpdate, turbot_fish::TurbotFish, x_wing::XWing, xy_wing::XYWing}}, types::CandidateSet}, types::{Area, CellPosition, InvalidStateReason, InvalidStateType, SolutionStep}};
+use self::odd_even_count_candidate_update::OddEvenCountCandidateUpdate;
 use enum_dispatch::enum_dispatch;
 
 pub use kind::TechniqueKind;
@@ -216,6 +218,7 @@ pub(crate) enum Technique {
   KropkiChainCandidateUpdate(KropkiChainCandidateUpdate),
   KropkiAdvancedCandidateUpdate(KropkiAdvancedCandidateUpdate),
   TopBottomCandidateUpdate(TopBottomCandidateUpdate),
+  OddEvenCountCandidateUpdate(OddEvenCountCandidateUpdate),
   LockedCandidateSet(LockedCandidateSet),
   NakedSet(NakedSet),
   HiddenSet(HiddenSet),
