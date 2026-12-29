@@ -8,6 +8,19 @@ Used by https://lisudoku.xyz to solve sudoku variant puzzles.
 
 Join the [discord server](https://discord.gg/SGV8TQVSeT).
 
+## Kropki and nonconsecutive puzzles
+
+Use `with_kropki_negatives(consecutive, double)` to choose which relationships
+are forbidden on unmarked orthogonal edges. For JSON input, set
+`kropkiNegativeConsecutive` and `kropkiNegativeDouble` independently. An
+omitted flag inherits `kropkiNegative`, which defaults to false. Printed dots
+still enforce their own rule.
+
+Without dots, `with_nonconsecutive()` forbids a difference of one between
+orthogonal neighbours. For diagonal neighbours, enable
+`with_diagonal_nonconsecutive()` or set `diagonalNonconsecutive` to true.
+The two options can be combined.
+
 ## Running tests
 
 All tests `cargo test -- --nocapture`

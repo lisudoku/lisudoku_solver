@@ -300,3 +300,78 @@ fn solves_kropki_9x9_lisudoku_puzzle() {
   }
   insta::assert_yaml_snapshot!("solves_kropki_9x9_lisudoku_puzzle", result.steps);
 }
+#[test]
+fn solves_issue_102() {
+  use crate::solver::SolveState;
+  let constraints = SudokuConstraints::new(9)
+    .with_fixed_numbers_grid_string("
+      900000000
+      030000000
+      005000000
+      000200000
+      020000000
+      000500000
+      001000000
+      060000000
+      500000000
+    ")
+    .with_kropki_negatives(true, false)
+    .with_kropki_dots([
+      (0, 5, 0, 6), (1, 6, 1, 7), (2, 5, 2, 6), (3, 5, 3, 6),
+      (4, 6, 4, 7), (6, 6, 6, 7), (7, 6, 7, 7), (8, 5, 8, 6),
+      (1, 8, 2, 8), (3, 4, 4, 4), (4, 8, 5, 8), (5, 7, 6, 7),
+      (7, 4, 8, 4),
+    ].map(|(r, c, y, x)| KropkiDot::consecutive(CellPosition::new(r, c), CellPosition::new(y, x))));
+  let result = LogicalSolver::new(constraints.clone()).solve();
+  assert_eq!(result.solution_type, SolutionType::Full);
+  let grid = result.solution.unwrap();
+  assert!(SolveState::from_constraints_and_grid(constraints, grid).check_solved().solved);
+}
+#[test]
+fn solves_issue_114() {
+  use crate::solver::SolveState;
+  let constraints = SudokuConstraints::new(9)
+    .with_fixed_numbers_grid_string("
+      090201040
+      000000000
+      200000005
+      000080000
+      080000070
+      000000000
+      700090002
+      000000000
+      060000050
+    ")
+    .with_kropki_negatives(true, false)
+    .with_kropki_dots([
+      (1, 3, 2, 3), (7, 3, 8, 3), (1, 4, 2, 4), (7, 4, 8, 4),
+      (1, 5, 2, 5), (7, 5, 8, 5), (2, 5, 2, 6), (3, 5, 3, 6),
+      (4, 5, 4, 6), (5, 5, 5, 6), (6, 5, 6, 6), (7, 5, 7, 6),
+      (2, 2, 2, 3), (7, 2, 7, 3), (4, 4, 5, 4), (4, 5, 5, 5),
+    ].map(|(r, c, y, x)| KropkiDot::consecutive(CellPosition::new(r, c), CellPosition::new(y, x))));
+  let result = LogicalSolver::new(constraints.clone()).solve();
+  assert_eq!(result.solution_type, SolutionType::Full);
+  let grid = result.solution.unwrap();
+  assert!(SolveState::from_constraints_and_grid(constraints, grid).check_solved().solved);
+}
+#[test]
+fn solves_issue_52() {
+  use crate::solver::SolveState;
+  let constraints = SudokuConstraints::new(9)
+    .with_fixed_numbers_grid_string("
+      000020003
+      020000000
+      000300080
+      800000000
+      004000500
+      000000007
+      070006000
+      000000070
+      600050000
+    ")
+    .with_diagonal_nonconsecutive();
+  let result = LogicalSolver::new(constraints.clone()).solve();
+  assert_eq!(result.solution_type, SolutionType::Full);
+  let grid = result.solution.unwrap();
+  assert!(SolveState::from_constraints_and_grid(constraints, grid).check_solved().solved);
+}

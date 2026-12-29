@@ -59,6 +59,15 @@ pub struct SudokuConstraints {
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub palindromes: Option<Vec<Palindrome>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub diagonal_nonconsecutive: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub kropki_negative_double: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub kropki_negative_consecutive: Option<bool>,
 }
 
 impl SudokuConstraints {
@@ -82,6 +91,9 @@ impl SudokuConstraints {
       top_bottom: None,
       renbans: None,
       palindromes: None,
+      diagonal_nonconsecutive: None,
+      kropki_negative_double: None,
+      kropki_negative_consecutive: None,
     }
   }
 
@@ -154,13 +166,48 @@ impl SudokuConstraints {
     self
   }
 
+  /// A missing dot can exclude either relation independently. Explicit dots
+  /// (including the ambiguous pair 1 and 2) keep their printed meaning.
+  pub fn with_kropki_negatives(mut self, consecutive: bool, double: bool) -> Self {
+    self.kropki_negative_consecutive = Some(consecutive);
+    self.kropki_negative_double = Some(double);
+    self
+  }
+
+  /// On an unmarked grid, orthogonal neighbours may not differ by one.
+  pub fn with_nonconsecutive(self) -> Self {
+    self.with_kropki_negatives(true, false)
+  }
+
+  pub(crate) fn negative_dot_type(&self) -> Option<KropkiDotType> {
+    let both = self.kropki_negative.unwrap_or_default();
+    match (
+      self.kropki_negative_consecutive.unwrap_or(both),
+      self.kropki_negative_double.unwrap_or(both),
+    ) {
+      (true, true) => Some(KropkiDotType::Negative),
+      (true, false) => Some(KropkiDotType::NegativeConsecutive),
+      (false, true) => Some(KropkiDotType::NegativeDouble),
+      (false, false) => None,
+    }
+  }
+
+  pub fn with_diagonal_nonconsecutive(mut self) -> Self {
+    self.diagonal_nonconsecutive = Some(true);
+    self
+  }
+
   pub fn with_kropki_negative(mut self) -> Self {
     self.kropki_negative = Some(true);
+    self.kropki_negative_consecutive = None;
+    self.kropki_negative_double = None;
     self
   }
 
   pub fn unset_kropki_negative(mut self) -> Self {
     self.kropki_negative = None;
+    self.kropki_negative_consecutive = None;
+    self.kropki_negative_double = None;
     self
   }
 
@@ -436,6 +483,8 @@ pub enum KropkiDotType {
   Consecutive,
   Double,
   Negative,
+  NegativeConsecutive,
+  NegativeDouble,
 }
 
 impl KropkiDot {
@@ -464,26 +513,15 @@ impl KropkiDot {
   }
 
   pub fn check_values(&self, value1: u32, value2: u32) -> bool {
-    value1 == 0 ||
-      value2 == 0 ||
-      (
-        self.dot_type != KropkiDotType::Negative && (
-          self.apply_operation(value1) == value2 ||
-          self.apply_operation(value2) == value1
-        )
-      ) ||
-      (
-        self.dot_type == KropkiDotType::Negative &&
-        value1 + 1 != value2 && value2 + 1 != value1 &&
-        value1 * 2 != value2 && value2 * 2 != value1
-      )
-  }
-
-  fn apply_operation(&self, value: u32) -> u32 {
+    if value1 == 0 || value2 == 0 { return true }
+    let consecutive = value1.abs_diff(value2) == 1;
+    let double = value1.checked_mul(2) == Some(value2) || value2.checked_mul(2) == Some(value1);
     match self.dot_type {
-      KropkiDotType::Consecutive => value + 1,
-      KropkiDotType::Double => value * 2,
-      KropkiDotType::Negative => unimplemented!(),
+      KropkiDotType::Consecutive => consecutive,
+      KropkiDotType::Double => double,
+      KropkiDotType::Negative => !consecutive && !double,
+      KropkiDotType::NegativeConsecutive => !consecutive,
+      KropkiDotType::NegativeDouble => !double,
     }
   }
 }

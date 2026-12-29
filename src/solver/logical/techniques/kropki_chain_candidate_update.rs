@@ -219,7 +219,8 @@ impl<'a> KropkiComponents<'a> {
       let Area::KropkiDot(kropki_dot_index) = kroki_dot_area else { panic!() };
 
       let kropki_dot = &constraint.kropki_dots[kropki_dot_index];
-      if kropki_dot.dot_type == dot_type {
+      if kropki_dot.dot_type == dot_type || (dot_type == KropkiDotType::Negative &&
+        matches!(kropki_dot.dot_type, KropkiDotType::NegativeConsecutive | KropkiDotType::NegativeDouble)) {
         Some((kropki_dot_index, kropki_dot))
       } else {
         None
@@ -290,7 +291,8 @@ impl CellCombinationLogic for KropkiChainCombinationsLogic<'_> {
     true
   }
 
-  fn should_check_all_cells_in_set(&self) -> bool { true }
+  // Negative diagonal neighbours may have equal digits across box boundaries.
+  fn should_check_value_conflict(&self) -> bool { true }
 
   fn cached_result(&self) -> Option<&CellCombinationsRunnerResult> {
     self.cache.get(&self.cache_key())

@@ -1,4 +1,4 @@
-use crate::{solver::{GridCheckResult, constraints::{CandidateMode, Constraint, ConstraintBuilder, ConstraintDefinition, PeerMode, context::{ConstraintCellPeersContext}}, types::{CandidateGrid, CandidateSet}}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, KropkiDot, KropkiDotType, SudokuConstraints}};
+use crate::{solver::{GridCheckResult, constraints::{CandidateMode, Constraint, ConstraintBuilder, ConstraintDefinition, PeerMode, context::{ConstraintCellPeersContext}}, types::{CandidateGrid, CandidateSet}}, types::{Area, CellPosition, Grid, InvalidStateReason, InvalidStateType, KropkiDot, SudokuConstraints}};
 use itertools::Itertools;
 use std::{collections::HashSet, mem::swap};
 
@@ -69,7 +69,9 @@ pub(crate) struct KropkiConstraintBuilder;
 
 impl ConstraintBuilder for KropkiConstraintBuilder {
   fn from_input(&self, constraints: &SudokuConstraints) -> Option<Constraint> {
-    if constraints.kropki_dots.is_none() && !constraints.kropki_negative.unwrap_or_default() {
+    let negative = constraints.negative_dot_type();
+    let diagonal = constraints.diagonal_nonconsecutive.unwrap_or_default();
+    if constraints.kropki_dots.is_none() && negative.is_none() && !diagonal {
       return None
     }
 
@@ -82,7 +84,7 @@ impl ConstraintBuilder for KropkiConstraintBuilder {
     }
 
     // If the kropki negative flag is set, explicitly build the negative kropki dots
-    if constraints.kropki_negative.unwrap_or_default() {
+    if let Some(dot_type) = negative {
       for cell in CellPosition::all_cells_in_grid_size(constraints.grid_size) {
         let adjacent_cells: HashSet<CellPosition> = cell.otrhogonal_neighbours(constraints.grid_size).into_iter().collect();
         let dot_cells: HashSet<CellPosition> = kropki_dots_by_cell[cell.row][cell.col].iter()
@@ -98,10 +100,28 @@ impl ConstraintBuilder for KropkiConstraintBuilder {
           kropki_dots_by_cell[cell.row][cell.col].push(kropki_dot_index);
           kropki_dots_by_cell[negative_cell.row][negative_cell.col].push(kropki_dot_index);
           kropki_dots.push(KropkiDot {
-            dot_type: KropkiDotType::Negative,
+            dot_type,
             cell_1: cell,
             cell_2: negative_cell,
           })
+        }
+      }
+    }
+
+    // Downward diagonals cover each neighbouring pair exactly once.
+    if diagonal {
+      for row in 1..constraints.grid_size {
+        for col in 1..constraints.grid_size {
+          for (a, b) in [(col - 1, col), (col, col - 1)] {
+            let index = kropki_dots.len();
+            kropki_dots_by_cell[row - 1][a].push(index);
+            kropki_dots_by_cell[row][b].push(index);
+            kropki_dots.push(KropkiDot {
+              dot_type: crate::types::KropkiDotType::NegativeConsecutive,
+              cell_1: CellPosition::new(row - 1, a),
+              cell_2: CellPosition::new(row, b),
+            });
+          }
         }
       }
     }

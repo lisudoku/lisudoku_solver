@@ -46,6 +46,7 @@ impl BruteSolver {
     }
     if state.puzzle.kropki().is_some() {
       extra_technique_kinds.push(TechniqueKind::KropkiChainCandidateUpdate);
+      extra_technique_kinds.push(TechniqueKind::KropkiPairCandidateUpdate);
       // TODO: KropkiAdvancedCandidateUpdate very slow, not enabling for now
     }
     if state.puzzle.killer().is_some() {
