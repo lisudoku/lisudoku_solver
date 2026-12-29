@@ -24,6 +24,7 @@ pub(crate) mod arrow_candidate_update;
 pub(crate) mod advanced_candidates;
 pub(crate) mod arrow_advanced_candidate_update;
 pub(crate) mod arrow_common_peer_elimination;
+pub(crate) mod equal_cells;
 // pub(crate) mod phistomefel_ring;
 pub(crate) mod nishio_forcing_chain;
 pub(crate) mod renban_candidate_update;
@@ -222,6 +223,7 @@ pub(crate) enum Technique {
   CommonPeerElimination(CommonPeerElimination),
   KropkiCommonPeerElimination(KropkiCommonPeerElimination),
   ArrowCommonPeerElimination(ArrowCommonPeerElimination),
+  EqualCells(equal_cells::EqualCells),
   XWing(XWing),
   XYWing(XYWing),
   TurbotFish(TurbotFish),

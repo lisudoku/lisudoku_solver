@@ -83,6 +83,7 @@ impl LogicalSolver {
       KropkiAdvancedCandidateUpdate.into(),
       ArrowAdvancedCandidateUpdate.into(),
       ArrowCommonPeerElimination.into(),
+      super::techniques::equal_cells::EqualCells.into(),
       AdhocNakedSet.into(),
       TurbotFish.into(),
       EmptyRectangle.into(),

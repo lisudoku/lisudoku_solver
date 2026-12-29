@@ -25,6 +25,7 @@ mod empty_rectangle;
 mod arrow_candidate_update;
 mod arrow_advanced_candidate_update;
 mod arrow_common_peer_elimination;
+mod equal_cells;
 mod renban_candidate_update;
 mod palindrome_value;
 mod palindrome_candidate_update;

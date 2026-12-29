@@ -31,6 +31,7 @@ pub enum TechniqueKind {
   CommonPeerElimination,
   KropkiCommonPeerElimination,
   ArrowCommonPeerElimination,
+  EqualCells,
   LockedCandidateTriple,
   NakedTriple,
   HiddenTriple,
