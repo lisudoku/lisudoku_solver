@@ -19,6 +19,7 @@ pub(crate) enum ConstraintKind {
   TopBottom,
   Renban,
   Palindrome,
+  Pairs,
 }
 
 impl ConstraintKind {
@@ -39,6 +40,7 @@ impl ConstraintKind {
         ConstraintKind::TopBottom => &TOP_BOTTOM_CONSTRAINT_BUILDER,
         ConstraintKind::Renban => &RENBAN_CONSTRAINT_BUILDER,
         ConstraintKind::Palindrome => &PALINDROME_CONSTRAINT_BUILDER,
+        ConstraintKind::Pairs => &super::pairs::PAIR_CONSTRAINT_BUILDER,
     }
   }
 }

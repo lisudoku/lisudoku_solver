@@ -13,6 +13,7 @@ pub enum TechniqueKind {
   KropkiPairCandidateUpdate,
   CandidateInitialization,
   ThermoCandidateUpdate,
+  PairCandidateUpdate,
   KillerCandidateUpdate,
   ArrowCandidateUpdate,
   RenbanCandidateUpdate,

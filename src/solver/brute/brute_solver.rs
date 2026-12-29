@@ -34,6 +34,9 @@ impl BruteSolver {
     let mut technique_kinds: Vec<TechniqueKind> = vec![TechniqueKind::NakedSingle, TechniqueKind::HiddenSingle];
     // TODO: automatically detect these
     let mut extra_technique_kinds: Vec<TechniqueKind> = vec![];
+    if state.puzzle.pairs().is_some() {
+      extra_technique_kinds.push(TechniqueKind::PairCandidateUpdate);
+    }
     if state.puzzle.renban().is_some() {
       extra_technique_kinds.push(TechniqueKind::RenbanCandidateUpdate);
     }
@@ -114,15 +117,10 @@ impl BruteSolver {
     let mut best_candidates = CandidateSet::new();
 
     if !self.state.any_empty_cells() {
-      if !self.settings.use_logic {
-        // This is needed for constraints that do not have restrict_cell_special_candidates()
-        // and only enforce all restrictions through techniques
-        let check = self.state.check_all_grid_special_validity();
-        if !check.solved {
-          return
-        }
+      // A filled input or the final recursive guess can bypass propagation.
+      if self.state.check_all_grid_special_validity().solved {
+        self.record_solution();
       }
-      self.record_solution();
       return
     }
 
@@ -150,7 +148,9 @@ impl BruteSolver {
         return
       }
       if result.solution_type == SolutionType::Full {
-        self.record_solution();
+        if self.state.check_all_grid_special_validity().solved {
+          self.record_solution();
+        }
         for cell in logic_cells.unwrap() {
           self.state.clear_value(&cell);
         }

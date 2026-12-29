@@ -25,6 +25,15 @@ pub struct SudokuConstraints {
   pub thermos: Option<Vec<Thermo>>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
+  pub xv_negative: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub xv: Option<Vec<XvClue>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub german_whispers: Option<Vec<Vec<CellPosition>>>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
   pub arrows: Option<Vec<Arrow>>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
@@ -70,6 +79,9 @@ impl SudokuConstraints {
       extra_regions: None,
       killer_cages: None,
       thermos: None,
+      xv_negative: None,
+      xv: None,
+      german_whispers: None,
       arrows: None,
       primary_diagonal: None,
       secondary_diagonal: None,
@@ -240,6 +252,21 @@ impl SudokuConstraints {
 
   pub fn unset_diagonals(self) -> Self {
     self.unset_primary_diagonal().unset_secondary_diagonal()
+  }
+
+  pub fn with_german_whispers(mut self, lines: impl IntoIterator<Item = Vec<CellPosition>>) -> Self {
+    self.german_whispers = Some(lines.into_iter().collect());
+    self
+  }
+
+  pub fn with_xv(mut self, clues: impl IntoIterator<Item = XvClue>) -> Self {
+    self.xv = Some(clues.into_iter().collect());
+    self
+  }
+
+  pub fn with_xv_negative(mut self) -> Self {
+    self.xv_negative = Some(true);
+    self
   }
 
   pub fn with_thermos(mut self, thermos: impl IntoIterator<Item = Thermo>) -> Self {
@@ -512,3 +539,13 @@ pub struct Renban(pub Vec<CellPosition>);
 
 #[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, PartialEq)]
 pub struct Palindrome(pub Vec<CellPosition>);
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, Tsify, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct XvClue {
+  pub kind: XvKind,
+  pub cell_1: CellPosition,
+  pub cell_2: CellPosition,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, Tsify, PartialEq)]
+pub enum XvKind { X, V }

@@ -16,6 +16,8 @@ pub(crate) mod odd_even;
 pub(crate) mod top_bottom;
 pub(crate) mod renban;
 pub(crate) mod palindrome;
+pub(crate) mod pairs;
+use pairs::PairConstraint;
 
 #[derive(Clone, Copy, PartialEq, Hash, Eq)]
 pub(crate) enum CandidateMode {
@@ -109,4 +111,5 @@ pub(crate) enum Constraint {
   TopBottom(TopBottomConstraint),
   Renban(RenbanConstraint),
   Palindrome(PalindromeConstraint),
+  Pairs(PairConstraint),
 }

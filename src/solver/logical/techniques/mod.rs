@@ -6,6 +6,7 @@ pub(crate) mod candidate_initialization;
 pub(crate) mod locked_candidate_set;
 pub(crate) mod naked_set;
 pub(crate) mod thermo_candidate_update;
+pub(crate) mod pair_candidate_update;
 pub(crate) mod hidden_set;
 pub(crate) mod x_wing;
 pub(crate) mod xy_wing;
@@ -206,6 +207,7 @@ pub(crate) enum Technique {
   ThermoNakedSingle(ThermoNakedSingle),
   CandidateInitialization(CandidateInitialization),
   ThermoCandidateUpdate(ThermoCandidateUpdate),
+  PairCandidateUpdate(pair_candidate_update::PairCandidateUpdate),
   KillerCandidateUpdate(KillerCandidateUpdate),
   ArrowCandidateUpdate(ArrowCandidateUpdate),
   RenbanCandidateUpdate(RenbanCandidateUpdate),

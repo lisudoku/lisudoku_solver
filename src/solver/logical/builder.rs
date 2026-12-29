@@ -55,6 +55,7 @@ impl LogicalSolver {
   pub(crate) fn all_techniques() -> impl Iterator<Item = Technique> {
     [
       ThermoCandidateUpdate.into(),
+      super::techniques::pair_candidate_update::PairCandidateUpdate.into(),
       KillerCandidateUpdate.into(),
       KropkiChainCandidateUpdate::new(false).into(),
       KropkiChainCandidateUpdate::new(true).into(),

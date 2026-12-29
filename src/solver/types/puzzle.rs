@@ -35,6 +35,8 @@ impl TryFrom<SudokuConstraints> for Puzzle {
       }
     }
 
+    super::super::constraints::pairs::validate(&input)?;
+
     /* TODO: add exhaustive validations:
       * check that arrow circle cells are sorted or sort them
       * check regions count, sizes and overlap
@@ -313,6 +315,11 @@ impl Puzzle {
   pub(crate) fn palindrome(&self) -> Option<&PalindromeConstraint> {
     let Some(Constraint::Palindrome(constraint)) = self.constraint(ConstraintKind::Palindrome) else { return None };
     Some(constraint)
+  }
+
+  pub(crate) fn pairs(&self) -> Option<&crate::solver::constraints::pairs::PairConstraint> {
+    let Some(Constraint::Pairs(pairs)) = self.constraint(ConstraintKind::Pairs) else { return None };
+    Some(pairs)
   }
 
   pub(crate) fn region(&self) -> Option<&RegionsConstraint> {

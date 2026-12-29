@@ -2,7 +2,17 @@
 
 Used by https://lisudoku.xyz to solve sudoku variant puzzles.
 
-14 supported sudoku variants.
+## German Whispers and XV
+
+- `with_german_whispers(lines)` takes ordered lists of cells. Successive
+  digits must differ by at least half the grid size, rounded up (5 on a
+  9×9 grid). The JSON field is `germanWhispers`.
+- `with_xv(clues)` uses orthogonal neighbours. Each clue in the JSON array
+  `xv` has `cell1`, `cell2` and `kind`. An `X` requires a sum of 10, a `V` a sum
+  of 5. Use `with_xv_negative()` or set `xvNegative` to true to exclude both
+  sums on unmarked orthogonal edges.
+
+Cell coordinates use zero-based `row` and `col` fields.
 
 ## Contribute
 
