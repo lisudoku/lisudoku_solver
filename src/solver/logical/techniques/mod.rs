@@ -17,6 +17,7 @@ pub(crate) mod kropki_chain_candidate_update;
 pub(crate) mod kropki_advanced_candidate_update;
 pub(crate) mod kropki_common_peer_elimination;
 pub(crate) mod turbot_fish;
+pub(crate) mod simple_colors;
 pub(crate) mod top_bottom_candidate_update;
 pub(crate) mod empty_rectangle;
 pub(crate) mod combinations;
@@ -225,6 +226,7 @@ pub(crate) enum Technique {
   XWing(XWing),
   XYWing(XYWing),
   TurbotFish(TurbotFish),
+  SimpleColors(simple_colors::SimpleColors),
   EmptyRectangle(EmptyRectangle),
   AdhocNakedSet(AdhocNakedSet),
   NishioForcingChain(NishioForcingChain),

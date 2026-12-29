@@ -37,6 +37,7 @@ pub enum TechniqueKind {
   XWing,
   XYWing,
   TurbotFish,
+  SimpleColors,
   EmptyRectangle,
   AdhocNakedSet,
   NishioForcingChain,

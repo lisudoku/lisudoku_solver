@@ -85,6 +85,7 @@ impl LogicalSolver {
       ArrowCommonPeerElimination.into(),
       AdhocNakedSet.into(),
       TurbotFish.into(),
+      super::techniques::simple_colors::SimpleColors.into(),
       EmptyRectangle.into(),
       NishioForcingChain.into(),
     ].into_iter()

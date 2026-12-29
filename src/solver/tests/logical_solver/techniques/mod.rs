@@ -20,6 +20,7 @@ mod killer45;
 mod kropki_pair_candidate_update;
 mod kropki_chain_candidate_update;
 mod turbot_fish;
+mod simple_colors;
 mod top_bottom_candidate_update;
 mod empty_rectangle;
 mod arrow_candidate_update;
