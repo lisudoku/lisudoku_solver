@@ -33,7 +33,7 @@ impl TechniqueDefinition for KillerCandidateUpdate {
 
       let sum: u32 = killer_cage.region.iter().map(|cell| solver.state.value_at(cell)).sum();
       let total_sum = killer_cage.sum.unwrap();
-      let rest_sum: u32 = total_sum - sum;
+      let rest_sum = total_sum.saturating_sub(sum);
 
       let invalid_sum_candidates = solver.detect_invalid_sum_candidates(&empty_cells, rest_sum);
 

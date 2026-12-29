@@ -122,3 +122,16 @@ fn killer_candidate_update_limits_pair_cage_2() {
   assert_eq!(step.values.iter().copied().collect_vec(), vec![ 2, 3, 4 ]);
   assert_eq!(step.areas, vec![ Area::KillerCage(0) ]);
 }
+#[test]
+fn impossible_remaining_sum_cannot_underflow() {
+  use crate::solver::logical::techniques::{TechniqueDefinition, killer_candidate_update::KillerCandidateUpdate};
+  let mut solver = LogicalSolver::new(SudokuConstraints::new(4)
+    .with_fixed_numbers([crate::types::FixedNumber::new(0, 0, 4)])
+    .with_killer_cages([crate::types::KillerCage {
+      region: crate::types::Region(vec![CellPosition::new(0, 0), CellPosition::new(0, 1)]),
+      sum: Some(3),
+    }]));
+  solver.state.candidates = solver.state.compute_all_cell_candidates();
+  solver.state.candidates_active = true;
+  assert!(!KillerCandidateUpdate.run(&solver).is_empty());
+}

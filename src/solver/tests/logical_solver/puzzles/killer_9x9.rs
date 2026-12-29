@@ -341,3 +341,45 @@ fn solves_killer_9x9_killer_sudoku_online_puzzle() {
   );
   insta::assert_yaml_snapshot!(result.steps);
 }
+// https://github.com/lisudoku/lisudoku_solver/issues/98
+#[test]
+fn solves_large_killer_cages() {
+  // Each two-digit coordinate is a one-based row and column.
+  let cages = [
+    (18, vec![11, 12, 13, 14]),
+    (18, vec![15, 16, 25, 35]),
+    (16, vec![17, 18, 19, 27, 29]),
+    (19, vec![86, 96, 97, 98, 99]),
+    (16, vec![71, 72, 73, 81]),
+    (15, vec![83, 84, 94, 95]),
+    (15, vec![41, 42, 51]),
+    (23, vec![52, 53, 62]),
+    (11, vec![31, 32]),
+    (7, vec![33, 34]),
+    (21, vec![26, 36, 37]),
+    (19, vec![48, 57, 58, 68]),
+    (36, vec![39, 49, 59, 69, 79, 87, 88, 89]),
+    (14, vec![76, 77]),
+    (10, vec![45, 55]),
+    (18, vec![46, 56, 64, 65, 66]),
+  ].into_iter().map(|(sum, cells)| KillerCage {
+    sum: Some(sum),
+    region: Region(cells.into_iter().map(|rc: usize| {
+      CellPosition::new(rc / 10 - 1, rc % 10 - 1)
+    }).collect()),
+  });
+  let constraints = SudokuConstraints::new(9).with_killer_cages(cages);
+  let result = LogicalSolver::new(constraints).solve();
+  assert_eq!(result.solution_type, SolutionType::Full);
+  assert_eq!(result.solution.unwrap(), Grid::from_string("
+    817295436
+    645738192
+    923416758
+    752963841
+    369841275
+    184527963
+    236179584
+    591384627
+    478652319
+  "));
+}

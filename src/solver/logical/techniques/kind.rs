@@ -39,6 +39,8 @@ pub enum TechniqueKind {
   TurbotFish,
   EmptyRectangle,
   AdhocNakedSet,
+  KillerAdvancedCandidateUpdate,
+  KillerCommonPeerElimination,
   NishioForcingChain,
 }
 

@@ -84,6 +84,8 @@ impl LogicalSolver {
       ArrowAdvancedCandidateUpdate.into(),
       ArrowCommonPeerElimination.into(),
       AdhocNakedSet.into(),
+      super::techniques::killer_interactions::KillerAdvancedCandidateUpdate.into(),
+      super::techniques::killer_interactions::KillerCommonPeerElimination.into(),
       TurbotFish.into(),
       EmptyRectangle.into(),
       NishioForcingChain.into(),

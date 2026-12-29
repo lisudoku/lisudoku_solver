@@ -2,6 +2,7 @@ use crate::solver::logical::logical_solver::LogicalSolver;
 use crate::solver::logical::techniques::{TechniqueDefinition, TechniqueKind, TechniquePhase};
 use crate::solver::logical::techniques::candidate_initialization::CandidateInitialization;
 use crate::types::{CellPosition, InvalidStateReason, SolutionStep, SolutionType};
+use crate::solver::types::CandidateSet;
 use itertools::Itertools;
 
 // Check if a cell candidate leads to an invalid grid state
@@ -54,8 +55,15 @@ impl TechniqueDefinition for NishioForcingChain {
           .with_hint_mode(false);
 
         temp_solver.state.set_value(&cell, value);
-        temp_solver.state.candidates_active = false; // force to recalculate all candidates
-        temp_solver.apply_step(&mut CandidateInitialization.run(&temp_solver).first().unwrap());
+        if solver.state.puzzle.killer().is_some() {
+          // Keep the exclusions already proved for the cages when testing a digit.
+          let affected = temp_solver.state.cell_peers_with_candidates(&cell, &CandidateSet::from([value]));
+          temp_solver.state.candidates[cell.row][cell.col].clear();
+          temp_solver.state.update_candidates(&affected, value);
+        } else {
+          temp_solver.state.candidates_active = false;
+          temp_solver.apply_step(&mut CandidateInitialization.run(&temp_solver).first().unwrap());
+        }
 
         let result = temp_solver.solve();
         if result.solution_type != SolutionType::None {

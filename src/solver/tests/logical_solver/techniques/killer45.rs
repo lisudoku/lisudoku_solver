@@ -159,3 +159,19 @@ fn killer45_eliminates_from_column_with_partial_cages() {
   assert_eq!(final_candidates.len(), 1);
   assert!(!final_candidates.contains(&1));
 }
+#[test]
+fn killer45_handles_large_remainders_and_counts_overlapping_cells_once() {
+  let p = CellPosition::new;
+  let constraints = SudokuConstraints::new(6).with_killer_cages([
+    KillerCage { sum: Some(3), region: Region(vec![p(0, 0), p(0, 3)]) },
+    KillerCage { sum: Some(5), region: Region(vec![p(0, 3), p(0, 2)]) },
+  ]);
+  let mut solver = LogicalSolver::new(constraints);
+  solver.apply_step(&CandidateInitialization.run(&solver)[0]);
+  let steps = Killer45.run(&solver);
+  assert_eq!(steps.len(), 4);
+  for step in steps {
+    assert_eq!(step.areas, [Area::Row(0)]);
+    assert_eq!(step.values, [1, 2]);
+  }
+}

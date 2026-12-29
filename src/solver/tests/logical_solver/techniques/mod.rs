@@ -31,3 +31,4 @@ mod palindrome_candidate_update;
 // mod phistomefel_ring;
 mod nishio_forcing_chain;
 mod adhoc_naked_set;
+mod killer_interactions;
