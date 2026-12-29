@@ -77,6 +77,7 @@ impl LogicalSolver {
       NakedSet::new(3).into(),
       HiddenSet::new(3).into(),
       XWing.into(),
+      super::techniques::jellyfish::Jellyfish.into(),
       XYWing.into(),
       CommonPeerElimination.into(),
       KropkiCommonPeerElimination.into(),

@@ -35,6 +35,7 @@ pub enum TechniqueKind {
   NakedTriple,
   HiddenTriple,
   XWing,
+  Jellyfish,
   XYWing,
   TurbotFish,
   EmptyRectangle,

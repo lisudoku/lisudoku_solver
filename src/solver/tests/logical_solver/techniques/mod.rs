@@ -11,6 +11,7 @@ mod naked_triple;
 mod thermo_naked_single;
 mod thermo_candidate_update;
 mod x_wing;
+mod jellyfish;
 mod xy_wing;
 mod common_peer_elimination;
 mod kropki_common_peer_elimination;

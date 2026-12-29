@@ -8,6 +8,7 @@ pub(crate) mod naked_set;
 pub(crate) mod thermo_candidate_update;
 pub(crate) mod hidden_set;
 pub(crate) mod x_wing;
+pub(crate) mod jellyfish;
 pub(crate) mod xy_wing;
 pub(crate) mod common_peer_elimination;
 pub(crate) mod sum_candidates;
@@ -223,6 +224,7 @@ pub(crate) enum Technique {
   KropkiCommonPeerElimination(KropkiCommonPeerElimination),
   ArrowCommonPeerElimination(ArrowCommonPeerElimination),
   XWing(XWing),
+  Jellyfish(jellyfish::Jellyfish),
   XYWing(XYWing),
   TurbotFish(TurbotFish),
   EmptyRectangle(EmptyRectangle),
