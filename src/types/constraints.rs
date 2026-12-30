@@ -59,6 +59,10 @@ pub struct SudokuConstraints {
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
   pub palindromes: Option<Vec<Palindrome>>,
+  /// Enables Rossini when present. An empty list means all edge triples are unmarked.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
+  pub rossini_arrows: Option<Vec<RossiniArrow>>,
 }
 
 impl SudokuConstraints {
@@ -82,6 +86,7 @@ impl SudokuConstraints {
       top_bottom: None,
       renbans: None,
       palindromes: None,
+      rossini_arrows: None,
     }
   }
 
@@ -249,6 +254,11 @@ impl SudokuConstraints {
 
   pub fn with_arrows(mut self, arrows: impl IntoIterator<Item = Arrow>) -> Self {
     self.arrows = Some(arrows.into_iter().collect());
+    self
+  }
+
+  pub fn with_rossini_arrows(mut self, arrows: impl IntoIterator<Item = RossiniArrow>) -> Self {
+    self.rossini_arrows = Some(arrows.into_iter().collect());
     self
   }
 
@@ -512,3 +522,27 @@ pub struct Renban(pub Vec<CellPosition>);
 
 #[derive(Serialize, Deserialize, Debug, Clone, Tsify, Deref, PartialEq)]
 pub struct Palindrome(pub Vec<CellPosition>);
+
+#[derive(Serialize, Deserialize, Debug, Copy, Clone, Tsify, PartialEq, Eq, Hash)]
+pub enum RossiniSide {
+  Top,
+  Bottom,
+  Left,
+  Right,
+}
+
+#[derive(Serialize, Deserialize, Debug, Copy, Clone, Tsify, PartialEq, Eq)]
+pub enum RossiniDirection {
+  /// Digits strictly increase from the edge toward the center.
+  Inward,
+  /// Digits strictly increase from the center toward the edge.
+  Outward,
+}
+
+#[derive(Serialize, Deserialize, Debug, Copy, Clone, Tsify, PartialEq, Eq)]
+pub struct RossiniArrow {
+  pub side: RossiniSide,
+  /// Zero-based column (top/bottom) or row (left/right).
+  pub index: usize,
+  pub direction: RossiniDirection,
+}

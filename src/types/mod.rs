@@ -26,6 +26,7 @@ pub enum Area {
   Palindrome(usize),
   Adhoc(Vec<CellPosition>),
   Grid,
+  Rossini(usize),
 }
 
 impl Area {
@@ -39,6 +40,7 @@ impl Area {
         Area::KillerCage(_) | Area::KropkiDot(_) |
         Area::PrimaryDiagonal | Area::SecondaryDiagonal |
         Area::Renban(_) | Area::Palindrome(_) => unimplemented!(),
+      Area::Rossini(index) => format!("Rossini edge {}", index + 1),
     }
   }
 

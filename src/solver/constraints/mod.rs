@@ -1,5 +1,6 @@
 use crate::{solver::{GridCheckResult, constraints::{anti_king::AntiKingConstraint, anti_knight::AntiKnightConstraint, arrow::ArrowConstraint, context::{ConstraintCellPeersContext}, diagonals::{PrimaryDiagonalConstraint, SecondaryDiagonalConstraint}, fixed_numbers::FixedNumbersConstraint, killer::KillerConstraint, kropki::KropkiConstraint, odd_even::{EvenConstraint, OddConstraint}, palindrome::PalindromeConstraint, regions::RegionsConstraint, renban::RenbanConstraint, thermo::ThermoConstraint, top_bottom::TopBottomConstraint}, types::{CandidateGrid, CandidateSet}}, types::{Area, CellPosition, Grid, SudokuConstraints}};
 use enum_dispatch::enum_dispatch;
+use self::rossini::RossiniConstraint;
 
 pub(crate) mod kind;
 pub(crate) mod context;
@@ -16,6 +17,7 @@ pub(crate) mod odd_even;
 pub(crate) mod top_bottom;
 pub(crate) mod renban;
 pub(crate) mod palindrome;
+pub(crate) mod rossini;
 
 #[derive(Clone, Copy, PartialEq, Hash, Eq)]
 pub(crate) enum CandidateMode {
@@ -109,4 +111,5 @@ pub(crate) enum Constraint {
   TopBottom(TopBottomConstraint),
   Renban(RenbanConstraint),
   Palindrome(PalindromeConstraint),
+  Rossini(RossiniConstraint),
 }

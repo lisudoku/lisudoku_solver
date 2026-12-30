@@ -1,6 +1,7 @@
 use crate::{solver::{SolveState, logical::{logical_solver::LogicalSolver, techniques::TechniqueKind}, types::CandidateSet}, types::{CellPosition, Grid, SolutionType, SudokuBruteSolveResult, SudokuConstraints}};
 use std::mem;
 use rand::seq::SliceRandom;
+use crate::solver::constraints::ConstraintDefinition;
 
 pub struct BruteSolverSettings {
   pub use_logic: bool,
@@ -59,6 +60,9 @@ impl BruteSolver {
     if state.puzzle.thermo().is_some() {
       extra_technique_kinds.push(TechniqueKind::ThermoCandidateUpdate);
     }
+    if state.puzzle.rossini().is_some() {
+      extra_technique_kinds.push(TechniqueKind::RossiniCandidateUpdate);
+    }
 
     if !extra_technique_kinds.is_empty() {
       technique_kinds.push(TechniqueKind::CandidateInitialization);
@@ -103,6 +107,14 @@ impl BruteSolver {
   }
 
   fn record_solution(&mut self) {
+    // Performance-mode logic can skip final validation, including on a fully given grid.
+    if self.settings.use_logic {
+      if let Some(rossini) = self.state.puzzle.rossini() {
+        if !rossini.check_grid_special_validity(self.state.grid(), &self.state.candidates).solved {
+          return
+        }
+      }
+    }
     if self.solution.is_none() {
       self.solution = Some(self.state.grid().clone());
     }

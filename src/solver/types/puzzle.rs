@@ -2,6 +2,7 @@ use crate::{solver::{constraints::{CandidateMode, Constraint, ConstraintDefiniti
 use std::{cell::{OnceCell, RefCell}, collections::{HashMap, HashSet}};
 use itertools::Itertools;
 use strum::{EnumCount, IntoEnumIterator};
+use crate::solver::constraints::rossini::RossiniConstraint;
 
 /// Validated constraint set derived from SudokuConstraints, without grid state.
 #[derive(Clone, Default)]
@@ -31,6 +32,16 @@ impl TryFrom<SudokuConstraints> for Puzzle {
         return Err(ConstraintError::InvalidValue {
           field: "fixed_numbers",
           message: "Given digits must be between 1 and grid_size",
+        })
+      }
+    }
+
+    let mut rossini_edges = HashSet::new();
+    for arrow in input.rossini_arrows.iter().flatten() {
+      if arrow.index >= input.grid_size || !rossini_edges.insert((arrow.side, arrow.index)) {
+        return Err(ConstraintError::InvalidValue {
+          field: "rossini_arrows",
+          message: "Rossini arrows must have an in-bounds index and at most one arrow per edge",
         })
       }
     }
@@ -224,6 +235,7 @@ impl Puzzle {
       &Area::KropkiDot(_) => matches!(constraint, Constraint::Kropki(_)),
       &Area::Renban(_) => matches!(constraint, Constraint::Renban(_)),
       &Area::Palindrome(_) => matches!(constraint, Constraint::Palindrome(_)),
+      &Area::Rossini(_) => matches!(constraint, Constraint::Rossini(_)),
       &Area::Cell(_, _) | &Area::Adhoc(_) | &Area::Grid => false,
     })
   }
@@ -257,7 +269,8 @@ impl Puzzle {
       | Area::SecondaryDiagonal
       | Area::KropkiDot(_)
       | Area::Renban(_)
-      | Area::Palindrome(_) => {
+      | Area::Palindrome(_)
+      | Area::Rossini(_) => {
         self
           .constraint_for_area(area)
           .map(|constraint| constraint.area_cells(area))
@@ -312,6 +325,11 @@ impl Puzzle {
 
   pub(crate) fn palindrome(&self) -> Option<&PalindromeConstraint> {
     let Some(Constraint::Palindrome(constraint)) = self.constraint(ConstraintKind::Palindrome) else { return None };
+    Some(constraint)
+  }
+
+  pub(crate) fn rossini(&self) -> Option<&RossiniConstraint> {
+    let Some(Constraint::Rossini(constraint)) = self.constraint(ConstraintKind::Rossini) else { return None };
     Some(constraint)
   }
 

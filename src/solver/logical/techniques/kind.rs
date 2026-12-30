@@ -40,6 +40,7 @@ pub enum TechniqueKind {
   EmptyRectangle,
   AdhocNakedSet,
   NishioForcingChain,
+  RossiniCandidateUpdate,
 }
 
 impl fmt::Display for TechniqueKind {
