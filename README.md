@@ -2,7 +2,7 @@
 
 Used by https://lisudoku.xyz to solve sudoku variant puzzles.
 
-14 supported sudoku variants.
+15 supported sudoku variants.
 
 ## Contribute
 

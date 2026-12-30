@@ -1,4 +1,4 @@
-use crate::{solver::{constraints::{CandidateMode, Constraint, ConstraintDefinition, ConstraintDefinitionExt, PeerMode, arrow::ArrowConstraint, context::ConstraintCellPeersContext, killer::KillerConstraint, kind::ConstraintKind, kropki::KropkiConstraint, palindrome::PalindromeConstraint, regions::RegionsConstraint, renban::RenbanConstraint, thermo::ThermoConstraint, top_bottom::TopBottomConstraint}, types::area_id_mapper::AreaIdMapper}, types::{Area, CellPosition, ConstraintError, SudokuConstraints}};
+use crate::{solver::{constraints::{CandidateMode, Constraint, ConstraintDefinition, ConstraintDefinitionExt, PeerMode, arrow::ArrowConstraint, context::ConstraintCellPeersContext, killer::KillerConstraint, kind::ConstraintKind, kropki::KropkiConstraint, non_consecutive::NonConsecutiveConstraint, palindrome::PalindromeConstraint, regions::RegionsConstraint, renban::RenbanConstraint, thermo::ThermoConstraint, top_bottom::TopBottomConstraint}, types::area_id_mapper::AreaIdMapper}, types::{Area, CellPosition, ConstraintError, SudokuConstraints}};
 use std::{cell::{OnceCell, RefCell}, collections::{HashMap, HashSet}};
 use itertools::Itertools;
 use strum::{EnumCount, IntoEnumIterator};
@@ -317,6 +317,11 @@ impl Puzzle {
 
   pub(crate) fn region(&self) -> Option<&RegionsConstraint> {
     let Some(Constraint::Regions(constraint)) = self.constraint(ConstraintKind::Regions) else { return None };
+    Some(constraint)
+  }
+
+  pub(crate) fn non_consecutive(&self) -> Option<&NonConsecutiveConstraint> {
+    let Some(Constraint::NonConsecutive(constraint)) = self.constraint(ConstraintKind::NonConsecutive) else { return None };
     Some(constraint)
   }
 }

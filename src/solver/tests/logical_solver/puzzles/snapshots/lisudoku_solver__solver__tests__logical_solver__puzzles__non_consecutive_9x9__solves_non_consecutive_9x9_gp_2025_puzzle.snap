@@ -1,0 +1,790 @@
+---
+source: src/solver/tests/logical_solver/puzzles/non_consecutive_9x9.rs
+expression: result.steps
+snapshot_kind: text
+---
+- techniqueKind: NakedSingle
+  cells:
+    - row: 3
+      col: 8
+  values:
+    - 4
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 3
+      col: 4
+    - row: 5
+      col: 2
+  values:
+    - 7
+  areas:
+    - type: Row
+      value: 3
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 3
+      col: 0
+  values:
+    - 5
+  areas:
+    - type: Row
+      value: 3
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 4
+      col: 4
+  values:
+    - 2
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 5
+      col: 0
+    - row: 4
+      col: 5
+  values:
+    - 6
+  areas:
+    - type: Region
+      value: 3
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 4
+      col: 3
+    - row: 5
+      col: 7
+  values:
+    - 5
+  areas:
+    - type: Region
+      value: 4
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 5
+      col: 4
+  values:
+    - 8
+  areas:
+    - type: Region
+      value: 4
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 5
+      col: 8
+  values:
+    - 9
+  areas:
+    - type: Row
+      value: 5
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 4
+      col: 6
+  values:
+    - 8
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 4
+      col: 7
+  values:
+    - 3
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 4
+      col: 8
+  values:
+    - 7
+  areas:
+    - type: Region
+      value: 5
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 0
+      col: 2
+    - row: 3
+      col: 0
+  values:
+    - 5
+  areas:
+    - type: Region
+      value: 0
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 0
+      col: 6
+    - row: 1
+      col: 1
+    - row: 2
+      col: 3
+  values:
+    - 6
+  areas:
+    - type: Column
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 1
+      col: 7
+    - row: 7
+      col: 6
+  values:
+    - 7
+  areas:
+    - type: Column
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 7
+  values:
+    - 8
+  areas:
+    - type: Column
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 2
+      col: 6
+    - row: 1
+      col: 3
+    - row: 6
+      col: 7
+  values:
+    - 9
+  areas:
+    - type: Column
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 2
+      col: 2
+  values:
+    - 8
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 1
+      col: 8
+    - row: 0
+      col: 2
+    - row: 5
+      col: 7
+  values:
+    - 5
+  areas:
+    - type: Region
+      value: 2
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 7
+      col: 8
+  values:
+    - 6
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 0
+      col: 8
+    - row: 2
+      col: 2
+    - row: 8
+      col: 7
+  values:
+    - 8
+  areas:
+    - type: Column
+      value: 8
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 2
+      col: 8
+    - row: 7
+      col: 7
+  values:
+    - 2
+  areas:
+    - type: Column
+      value: 8
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 2
+      col: 7
+  values:
+    - 4
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 0
+      col: 7
+  values:
+    - 1
+  areas:
+    - type: Column
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 1
+      col: 6
+  values:
+    - 3
+  areas:
+    - type: Region
+      value: 2
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 0
+      col: 5
+  values:
+    - 2
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 0
+      col: 3
+  values:
+    - 7
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 0
+      col: 4
+  values:
+    - 4
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 1
+      col: 5
+  values:
+    - 8
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 6
+      col: 3
+  values:
+    - 8
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 2
+      col: 5
+    - row: 1
+      col: 8
+  values:
+    - 5
+  areas:
+    - type: Region
+      value: 1
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 2
+      col: 4
+    - row: 1
+      col: 6
+  values:
+    - 3
+  areas:
+    - type: Region
+      value: 1
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 1
+      col: 4
+  values:
+    - 1
+  areas:
+    - type: Region
+      value: 1
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 1
+      col: 0
+  values:
+    - 4
+  areas:
+    - type: Row
+      value: 1
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 0
+      col: 0
+  values:
+    - 9
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 0
+      col: 1
+  values:
+    - 3
+  areas:
+    - type: Row
+      value: 0
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 2
+      col: 1
+  values:
+    - 1
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 2
+      col: 0
+  values:
+    - 7
+  areas:
+    - type: Region
+      value: 0
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 4
+      col: 2
+    - row: 0
+      col: 0
+  values:
+    - 9
+  areas:
+    - type: Region
+      value: 3
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 4
+      col: 0
+  values:
+    - 1
+  areas:
+    - type: Region
+      value: 3
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 2
+    - row: 7
+      col: 8
+  values:
+    - 6
+  areas:
+    - type: Column
+      value: 2
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 8
+      col: 1
+  values:
+    - 9
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 1
+    - row: 7
+      col: 6
+  values:
+    - 7
+  areas:
+    - type: Column
+      value: 1
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 7
+      col: 1
+  values:
+    - 5
+  areas:
+    - type: Column
+      value: 1
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: NakedSingle
+  cells:
+    - row: 7
+      col: 2
+  values:
+    - 1
+  areas: []
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 2
+  values:
+    - 4
+  areas:
+    - type: Column
+      value: 2
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 7
+      col: 0
+    - row: 6
+      col: 3
+  values:
+    - 8
+  areas:
+    - type: Row
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 7
+      col: 3
+    - row: 0
+      col: 4
+  values:
+    - 4
+  areas:
+    - type: Row
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 7
+      col: 4
+  values:
+    - 9
+  areas:
+    - type: Row
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 3
+  values:
+    - 2
+  areas:
+    - type: Column
+      value: 3
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 0
+    - row: 8
+      col: 3
+  values:
+    - 2
+  areas:
+    - type: Region
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 0
+  values:
+    - 3
+  areas:
+    - type: Region
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 4
+    - row: 8
+      col: 2
+  values:
+    - 6
+  areas:
+    - type: Column
+      value: 4
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 4
+  values:
+    - 5
+  areas:
+    - type: Column
+      value: 4
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 5
+    - row: 6
+      col: 1
+  values:
+    - 7
+  areas:
+    - type: Region
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 5
+  values:
+    - 1
+  areas:
+    - type: Region
+      value: 7
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 8
+    - row: 1
+      col: 6
+  values:
+    - 3
+  areas:
+    - type: Row
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 6
+      col: 6
+  values:
+    - 5
+  areas:
+    - type: Row
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 6
+  values:
+    - 4
+  areas:
+    - type: Column
+      value: 6
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: HiddenSingle
+  cells:
+    - row: 8
+      col: 8
+  values:
+    - 1
+  areas:
+    - type: Region
+      value: 8
+  affectedCells: []
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~

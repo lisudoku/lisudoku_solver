@@ -28,7 +28,7 @@ impl TechniqueDefinition for EmptyRectangle {
           continue
         }
 
-        let (selected_row, selected_col) = self.find_most_frequent_row_col(&region_cells);
+        let (selected_row, selected_col) = Self::find_most_frequent_row_col(&region_cells);
 
         // Check if all cells are on the row or column
         if region_cells.iter().any(|cell| cell.row != selected_row && cell.col != selected_col) {
@@ -114,7 +114,7 @@ impl TechniqueDefinition for EmptyRectangle {
 }
 
 impl EmptyRectangle {
-  fn find_most_frequent_row_col(&self, cells: &[CellPosition]) -> (usize, usize) {
+  fn find_most_frequent_row_col(cells: &[CellPosition]) -> (usize, usize) {
     let mut row_freq: HashMap<usize, u32> = HashMap::new();
     let mut col_freq: HashMap<usize, u32> = HashMap::new();
     for cell in cells {

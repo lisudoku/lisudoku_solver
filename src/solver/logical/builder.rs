@@ -1,4 +1,4 @@
-use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{Technique, TechniqueDefinition, TechniqueKind, adhoc_naked_set::AdhocNakedSet, arrow_advanced_candidate_update::ArrowAdvancedCandidateUpdate, arrow_candidate_update::ArrowCandidateUpdate, candidate_initialization::CandidateInitialization, common_peer_elimination::CommonPeerElimination, arrow_common_peer_elimination::ArrowCommonPeerElimination, kropki_common_peer_elimination::KropkiCommonPeerElimination, empty_rectangle::EmptyRectangle, hidden_set::HiddenSet, hidden_single::HiddenSingle, killer_candidate_update::KillerCandidateUpdate, killer45::Killer45, kropki_advanced_candidate_update::KropkiAdvancedCandidateUpdate, kropki_chain_candidate_update::KropkiChainCandidateUpdate, locked_candidate_set::LockedCandidateSet, naked_set::NakedSet, naked_single::NakedSingle, nishio_forcing_chain::NishioForcingChain, palindrome_candidate_update::PalindromeCandidateUpdate, palindrome_value::PalindromeValue, renban_candidate_update::RenbanCandidateUpdate, thermo_candidate_update::ThermoCandidateUpdate, thermo_naked_single::ThermoNakedSingle, top_bottom_candidate_update::TopBottomCandidateUpdate, turbot_fish::TurbotFish, x_wing::XWing, xy_wing::XYWing}}};
+use crate::solver::logical::{logical_solver::LogicalSolver, techniques::{Technique, TechniqueDefinition, TechniqueKind, adhoc_naked_set::AdhocNakedSet, arrow_advanced_candidate_update::ArrowAdvancedCandidateUpdate, arrow_candidate_update::ArrowCandidateUpdate, arrow_common_peer_elimination::ArrowCommonPeerElimination, candidate_initialization::CandidateInitialization, common_peer_elimination::CommonPeerElimination, empty_rectangle::EmptyRectangle, hidden_set::HiddenSet, hidden_single::HiddenSingle, killer_candidate_update::KillerCandidateUpdate, killer45::Killer45, kropki_advanced_candidate_update::KropkiAdvancedCandidateUpdate, kropki_chain_candidate_update::KropkiChainCandidateUpdate, kropki_common_peer_elimination::KropkiCommonPeerElimination, locked_candidate_set::LockedCandidateSet, naked_set::NakedSet, naked_single::NakedSingle, nishio_forcing_chain::NishioForcingChain, non_consecutive_candidate_update::NonConsecutiveCandidateUpdate, non_consecutive_common_peer_elimination::NonConsecutiveCommonPeerElimination, palindrome_candidate_update::PalindromeCandidateUpdate, palindrome_value::PalindromeValue, renban_candidate_update::RenbanCandidateUpdate, thermo_candidate_update::ThermoCandidateUpdate, thermo_naked_single::ThermoNakedSingle, top_bottom_candidate_update::TopBottomCandidateUpdate, turbot_fish::TurbotFish, x_wing::XWing, xy_wing::XYWing}};
 use std::collections::HashSet;
 use itertools::Itertools;
 
@@ -66,8 +66,10 @@ impl LogicalSolver {
       HiddenSingle.into(),
       NakedSingle.into(),
       ThermoNakedSingle.into(),
+      NonConsecutiveCandidateUpdate.into(),
       // Medium
       CandidateInitialization.into(),
+      NonConsecutiveCommonPeerElimination.into(),
       Killer45.into(),
       LockedCandidateSet::new(2).into(),
       NakedSet::new(2).into(),

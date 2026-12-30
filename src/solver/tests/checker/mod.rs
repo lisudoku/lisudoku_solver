@@ -4,6 +4,7 @@ mod arrow;
 mod diagonal;
 mod anti_knight;
 mod anti_king;
+mod non_consecutive;
 mod killer;
 mod kropki;
 mod extra_regions;

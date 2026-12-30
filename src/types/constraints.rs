@@ -40,6 +40,9 @@ pub struct SudokuConstraints {
   pub anti_king: Option<bool>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
+  pub non_consecutive: Option<bool>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  #[tsify(optional)]
   pub kropki_dots: Option<Vec<KropkiDot>>,
   #[serde(skip_serializing_if = "Option::is_none")]
   #[tsify(optional)]
@@ -75,6 +78,7 @@ impl SudokuConstraints {
       secondary_diagonal: None,
       anti_knight: None,
       anti_king: None,
+      non_consecutive: None,
       kropki_dots: None,
       kropki_negative: None,
       odd_cells: None,
@@ -214,6 +218,11 @@ impl SudokuConstraints {
     self
   }
 
+  pub fn with_non_consecutive(mut self) -> Self {
+    self.non_consecutive = Some(true);
+    self
+  }
+
   pub fn with_primary_diagonal(mut self) -> Self {
     self.primary_diagonal = Some(true);
     self
@@ -331,6 +340,10 @@ impl CellPosition {
       };
       Some(peer)
     }).collect()
+  }
+
+  pub fn is_orthogonally_adjacent_to(&self, other_cell: &CellPosition) -> bool {
+    self.row.abs_diff(other_cell.row) + self.col.abs_diff(other_cell.col) <= 1
   }
 }
 

@@ -1,6 +1,7 @@
 mod classic;
 mod anti_knight;
 mod anti_king;
+mod non_consecutive;
 mod thermo;
 mod extra_regions;
 mod arrow;
