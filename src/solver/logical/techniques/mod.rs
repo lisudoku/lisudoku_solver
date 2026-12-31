@@ -33,7 +33,7 @@ pub(crate) mod adhoc_naked_set;
 pub(crate) mod non_consecutive_candidate_update;
 pub(crate) mod non_consecutive_common_peer_elimination;
 
-use crate::{solver::{GridCheckResult, SolveState, logical::{logical_solver::LogicalSolver, techniques::{adhoc_naked_set::AdhocNakedSet, arrow_advanced_candidate_update::ArrowAdvancedCandidateUpdate, arrow_candidate_update::ArrowCandidateUpdate, arrow_common_peer_elimination::ArrowCommonPeerElimination, candidate_initialization::CandidateInitialization, common_peer_elimination::CommonPeerElimination, empty_rectangle::EmptyRectangle, hidden_set::HiddenSet, hidden_single::HiddenSingle, killer_candidate_update::KillerCandidateUpdate, killer45::Killer45, kropki_advanced_candidate_update::KropkiAdvancedCandidateUpdate, kropki_chain_candidate_update::KropkiChainCandidateUpdate, kropki_common_peer_elimination::KropkiCommonPeerElimination, locked_candidate_set::LockedCandidateSet, naked_set::NakedSet, naked_single::NakedSingle, nishio_forcing_chain::NishioForcingChain, non_consecutive_candidate_update::NonConsecutiveCandidateUpdate, non_consecutive_common_peer_elimination::NonConsecutiveCommonPeerElimination, palindrome_candidate_update::PalindromeCandidateUpdate, palindrome_value::PalindromeValue, renban_candidate_update::RenbanCandidateUpdate, thermo_candidate_update::ThermoCandidateUpdate, thermo_naked_single::ThermoNakedSingle, top_bottom_candidate_update::TopBottomCandidateUpdate, turbot_fish::TurbotFish, x_wing::XWing, xy_wing::XYWing}}, types::CandidateSet}, types::{Area, CellPosition, InvalidStateReason, InvalidStateType, SolutionStep}};
+use crate::{solver::{GridCheckResult, SolveState, logical::{logical_solver::LogicalSolver, techniques::{adhoc_naked_set::AdhocNakedSet, arrow_advanced_candidate_update::ArrowAdvancedCandidateUpdate, arrow_candidate_update::ArrowCandidateUpdate, arrow_common_peer_elimination::ArrowCommonPeerElimination, candidate_initialization::CandidateInitialization, common_peer_elimination::CommonPeerElimination, empty_rectangle::EmptyRectangle, hidden_set::HiddenSet, hidden_single::HiddenSingle, killer_candidate_update::KillerCandidateUpdate, killer45::Killer45, kropki_advanced_candidate_update::KropkiAdvancedCandidateUpdate, kropki_chain_candidate_update::KropkiChainCandidateUpdate, kropki_common_peer_elimination::KropkiCommonPeerElimination, locked_candidate_set::LockedCandidateSet, naked_set::NakedSet, naked_single::NakedSingle, nishio_forcing_chain::NishioForcingChain, non_consecutive_candidate_update::NonConsecutiveCandidateUpdate, non_consecutive_common_peer_elimination::NonConsecutiveCommonPeerElimination, palindrome_candidate_update::PalindromeCandidateUpdate, palindrome_value::PalindromeValue, renban_candidate_update::RenbanCandidateUpdate, thermo_candidate_update::ThermoCandidateUpdate, thermo_naked_single::ThermoNakedSingle, top_bottom_candidate_update::TopBottomCandidateUpdate, turbot_fish::TurbotFish, x_wing::XWing, xy_wing::XYWing}}}, types::{Area, CellPosition, InvalidStateReason, InvalidStateType, SolutionStep}};
 use enum_dispatch::enum_dispatch;
 
 pub use kind::TechniqueKind;
@@ -109,6 +109,10 @@ pub(crate) trait TechniqueDefinition {
           if state.candidates_active {
             state.candidates[row][col].clear();
             state.update_candidates(&step.affected_cells, value);
+            // Remove extra candidates besides just value conflict
+            for affected_cell in &step.affected_cells {
+              state.restrict_cell_special_candidates_all(affected_cell);
+            }
           }
         }
       },
@@ -143,11 +147,33 @@ pub(crate) trait TechniqueDefinition {
   ) -> SolutionStep {
     assert!(self.step_application() == StepApplication::SetCellValue);
     let affected_cells = if solver.state.candidates_active {
+      // Automatically compute list of affected cells for filled in digit
       assert_eq!(cells.len(), 1);
       let cell = cells[0];
       let value = values[0];
-      let values_set = &CandidateSet::from([value]);
-      solver.state.cell_peers_with_candidates(&cell, values_set)
+
+      // TODO: This is a bit hacky. Address if it becomes a performance or correctness issue.
+      // We are checking if candidate removal would make changes and
+      // then later in `apply` we are re-applying the same removals.
+      // One solution could be to move the affected_cells computation inside `apply`.
+      // Pros: updated grid and candidates already there in `self`, less code
+      // Cons: returned `SolutionStep` is not clean, has to be `apply`ed to contain correct data.
+      let mut new_grid = solver.state.grid().clone();
+      new_grid[cell.row][cell.col] = value;
+
+      solver.state.puzzle.all_cell_peers_unconstrained(&cell).into_iter().filter(|peer| {
+        if solver.state.value_at(&peer) != 0 {
+          return false
+        }
+        if solver.state.candidates[peer.row][peer.col].contains(&value) {
+          return true
+        }
+
+        let mut new_candidates = solver.state.candidates[peer.row][peer.col].clone();
+        solver.state.restrict_cell_special_candidates_all_with_state(peer, &new_grid, &mut new_candidates);
+
+        new_candidates != solver.state.candidates[peer.row][peer.col]
+      }).collect()
     } else {
       vec![]
     };

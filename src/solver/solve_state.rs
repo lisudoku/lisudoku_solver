@@ -157,6 +157,22 @@ impl SolveState {
     cell_candidates
   }
 
+  pub(crate) fn restrict_cell_special_candidates_all(&mut self, cell: &CellPosition) {
+    for constraint in &self.puzzle.constraints {
+      constraint.restrict_cell_special_candidates(
+        &cell,
+        &self.grid,
+        &mut self.candidates[cell.row][cell.col],
+      );
+    }
+  }
+
+  pub(crate) fn restrict_cell_special_candidates_all_with_state(&self, cell: &CellPosition, grid: &Grid, candidates: &mut CandidateSet) {
+    for constraint in &self.puzzle.constraints {
+      constraint.restrict_cell_special_candidates(&cell, &grid, candidates);
+    }
+  }
+
   pub(crate) fn full_candidate_set(&self) -> CandidateSet {
     CandidateSet::all_candidates(self.puzzle.grid_size as u32)
   }

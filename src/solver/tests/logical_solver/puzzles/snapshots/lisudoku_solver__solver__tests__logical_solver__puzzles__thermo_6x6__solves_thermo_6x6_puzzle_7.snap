@@ -560,19 +560,6 @@ snapshot_kind: text
 - techniqueKind: ThermoCandidateUpdate
   cells: []
   values:
-    - 4
-  areas:
-    - type: Thermo
-      value: 1
-  affectedCells:
-    - row: 3
-      col: 3
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: ThermoCandidateUpdate
-  cells: []
-  values:
     - 3
   areas:
     - type: Thermo
