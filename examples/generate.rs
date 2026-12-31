@@ -13,6 +13,7 @@ use url::Url;
 fn main() {
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
+  // X shape
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1 || (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row == cell.col || cell.row + cell.col == 8).collect_vec();
   // circle
@@ -47,6 +48,8 @@ fn main() {
   // generate_top_bottom(&SudokuConstraints::new(6));
   // generate_arrow(&SudokuConstraints::new(9));
   // generate_arrow(&SudokuConstraints::new(6));
+  // generate_non_consecutive(&SudokuConstraints::new(6), vec![]);
+  // generate_non_consecutive(&SudokuConstraints::new(9), cells);
 }
 
 fn random_grid(constraints: &SudokuConstraints) -> Grid {
@@ -1236,4 +1239,15 @@ fn search_arrow(start_cell: &CellPosition, grid: &Grid, visited_cells: &HashSet<
     circle_cells: vec![*start_cell],
     arrow_cells: if best_path.is_empty() { vec![] } else { best_path[1..].to_vec() },
   }
+}
+
+fn generate_non_consecutive(existing_constraints: &SudokuConstraints, cells: Vec<CellPosition>) {
+  let constraints = generate_classic_constraints_with_fixed_cells(&existing_constraints.clone().with_non_consecutive(), cells);
+
+  assert!(is_constraints_solvable(&constraints));
+  assert!(!is_constraints_solvable(&constraints.clone().unset_non_consecutive()));
+
+  print_technique_tally(&constraints);
+
+  println!("{}", constraints_to_url(&constraints));
 }

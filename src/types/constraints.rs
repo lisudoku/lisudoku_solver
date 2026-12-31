@@ -223,6 +223,11 @@ impl SudokuConstraints {
     self
   }
 
+  pub fn unset_non_consecutive(mut self) -> Self {
+    self.non_consecutive = None;
+    self
+  }
+
   pub fn with_primary_diagonal(mut self) -> Self {
     self.primary_diagonal = Some(true);
     self
